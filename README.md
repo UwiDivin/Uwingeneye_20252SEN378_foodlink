@@ -26,23 +26,17 @@ To develop an Oracle database system that facilitates the management and redistr
 
 ## 3. Data Sources
 
-- **Rwanda Seasonal Agricultural Survey 2024, Season C – Crop Production:** used for the Phase II data sourcing and normalization exercise. The dataset describes agricultural plot and crop-production information; it is not a direct record of FoodLink donations or recipient requests.
-- **FAO Food Loss and Waste Database:** research source for understanding food loss and waste.
-- **Additional operational records:** donor, donation, organization, request and distribution records will be needed to represent FoodLink's actual operations.
+- **Rwanda Seasonal Agricultural Survey 2024, Season C – Crop Production:** retained as the Phase II agricultural data sourcing and normalization exercise. It describes crop production, not FoodLink donation transactions or community requests.
+- **Food Bank Inventory and Distributions Dataset:** selected as the operational reference dataset because it contains donors, donations, food items, inventory lots, partner agencies and allocations. Its records are synthetic and not Rwanda-specific.
+- **FoodLink FOOD_REQUESTS records:** this is a project-specific extension because the selected reference dataset does not contain a community-request table. Demonstration records must be clearly labelled as synthetic test data unless real records are collected.
 
-See the [dataset card](data/dataset_card.md) and [research log](docs/research/research_log.md) for source details.
+See the [agricultural dataset card](data/dataset_card.md), [operational dataset card](data/foodlink_operational_dataset_card.md), and [research log](docs/research/research_log.md) for source details.
 
-## 4. Planned Operational Database Tables
+## 4. Operational Database Design
 
-- DONORS
-- ORGANIZATIONS
-- FOOD_CATEGORIES
-- FOOD_ITEMS
-- DONATIONS
-- FOOD_REQUESTS
-- DISTRIBUTIONS
+The FoodLink operational design is documented separately in [FoodLink operational schema](docs/design/foodlink_operational_schema.md). It proposes seven tables: DONORS, ORGANIZATIONS, FOOD_ITEMS, DONATIONS, INVENTORY_LOTS, FOOD_REQUESTS and DISTRIBUTIONS.
 
-**Design note:** The Phase II normalization documents currently describe a separate nine-table model based on the agricultural survey. Before physical database implementation, the project must clearly state whether those nine tables are a research/staging dataset or the actual operational FoodLink schema, and ensure the final Oracle design matches the approved project scope.
+The reference dataset supplies synthetic donor, donation, item, lot, agency and allocation records. FOOD_REQUESTS is added for the FoodLink workflow and requires clearly labelled test data or real records collected from participating organizations. The operational schema must be checked against the actual CSV headers and the lecturer's requirements before Oracle import or implementation.
 
 ## 5. Planned PL/SQL Features
 
@@ -85,15 +79,18 @@ draw.io (diagrams.net)
 
 ## 9. Phase II – Data Sourcing and Normalization
 
-The Phase II documents organize the Rwanda Seasonal Agricultural Survey 2024, Season C dataset into nine related tables.
+The Phase II documents organize the Rwanda Seasonal Agricultural Survey 2024, Season C dataset into nine related agricultural-survey tables. This work is retained as the agricultural data sourcing and normalization exercise; it is not FoodLink's operational donation database.
 
-- [Dataset card](data/dataset_card.md)
-- [Normalization report](docs/design/normalization.md)
-- [Data mapping](docs/design/data_mapping.md)
-- [Data dictionary](docs/design/data_dictionary.md)
-- [Logical ERD](docs/design/erd.png)
+- [Agricultural dataset card](data/dataset_card.md)
+- [Agricultural normalization report](docs/design/normalization.md)
+- [Agricultural data mapping](docs/design/data_mapping.md)
+- [Agricultural data dictionary](docs/design/data_dictionary.md)
+- [Agricultural logical ERD](docs/design/erd.png)
 
-The agricultural survey supports research and data-normalization practice. It should not be described as FoodLink's live donation data.
+The operational reference dataset and FoodLink schema are documented separately:
+
+- [Operational dataset card](data/foodlink_operational_dataset_card.md)
+- [FoodLink operational schema and 3NF rationale](docs/design/foodlink_operational_schema.md)
 
 ## 10. References
 

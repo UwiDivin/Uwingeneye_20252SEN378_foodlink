@@ -1,8 +1,8 @@
-# Database Normalization – Rwanda Crop Production Dataset
+# Phase II Database Normalization – Rwanda Crop Production Survey (Separate from FoodLink Operations)
 
 ## 1. Dataset overview
 
-The dataset used for this project is the Rwanda Seasonal Agricultural Survey 2024, Season C – Crop Production dataset.
+The dataset used for this Phase II agricultural data-normalization exercise is the Rwanda Seasonal Agricultural Survey 2024, Season C – Crop Production dataset. This is not the operational FoodLink donations and requests database. The FoodLink operational design is documented separately in [foodlink_operational_schema.md](foodlink_operational_schema.md).
 
 It contains 5,818 records and 102 columns. Each record represents crop production information collected for a farmer's plot.
 

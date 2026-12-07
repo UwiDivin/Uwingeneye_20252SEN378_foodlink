@@ -24,13 +24,15 @@ To develop an Oracle database system that facilitates the management and redistr
 - To track food collection and distribution.
 - To reduce food waste and support food redistribution.
 
-## 3. Planned Data Sources
+## 3. Data Sources
 
-- FAO Food Loss and Waste Database.
-- National Institute of Statistics of Rwanda (NISR).
-- Additional operational records collected from relevant food donors and community organizations.
+- **Rwanda Seasonal Agricultural Survey 2024, Season C – Crop Production:** used for the Phase II data sourcing and normalization exercise. The dataset describes agricultural plot and crop-production information; it is not a direct record of FoodLink donations or recipient requests.
+- **FAO Food Loss and Waste Database:** research source for understanding food loss and waste.
+- **Additional operational records:** donor, donation, organization, request and distribution records will be needed to represent FoodLink's actual operations.
 
-## 4. Planned Database Tables
+See the [dataset card](data/dataset_card.md) and [research log](docs/research/research_log.md) for source details.
+
+## 4. Planned Operational Database Tables
 
 - DONORS
 - ORGANIZATIONS
@@ -39,6 +41,8 @@ To develop an Oracle database system that facilitates the management and redistr
 - DONATIONS
 - FOOD_REQUESTS
 - DISTRIBUTIONS
+
+**Design note:** The Phase II normalization documents currently describe a separate nine-table model based on the agricultural survey. Before physical database implementation, the project must clearly state whether those nine tables are a research/staging dataset or the actual operational FoodLink schema, and ensure the final Oracle design matches the approved project scope.
 
 ## 5. Planned PL/SQL Features
 
@@ -64,39 +68,33 @@ The application will provide donation management, inventory tracking, food reque
 - Streamlit
 - Git and GitHub
 
-## 8. Keywords
-
-Donation, Inventory, Distribution.
-
-## 9. References
-
-References and research findings will be documented in `docs/research/research_log.md`.
-
-## Phase I – Business Process Modeling
+## 8. Business Process Modelling
 
 ### Process Description
 Food Request Management explains how community organizations check available food, submit food requests, and receive approval or rejection feedback through FoodLink Rwanda.
 
-### Modeling Tool
+### Modelling Tool
 draw.io (diagrams.net)
 
 ### Business Process Diagram
-[View Published Diagram]([PASTE_YOUR_PUBLISHED_DIAGRAM_LINK_HERE](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Untitled%20Diagram.drawio&dark=auto#Uhttps%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1P3N2LNxpyAOMClsMVGoV8N-mAbsGC6k3%26export%3Ddownload))
+[View the published business process diagram](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&dark=auto#G1P3N2LNxpyAOMClsMVGoV8N-mAbsGC6k3)
 
-[Download Business Process Diagram (PDF)](business_process/business_process_diagram.pdf)
+[Download the business process diagram (PDF)](business_process/business_process_diagram.pdf)
 
-### Process Explanation
-[View Business Process Explanation (PDF)](business_process/business_process_explanation.pdf)
+[View the business process explanation (PDF)](business_process/business_process_explanation.pdf)
 
-### Phase II – Data Sourcing and Normalization
+## 9. Phase II – Data Sourcing and Normalization
 
-The Phase II work organizes the Rwanda Seasonal Agricultural Survey 2024 dataset into nine related tables using normalization.
+The Phase II documents organize the Rwanda Seasonal Agricultural Survey 2024, Season C dataset into nine related tables.
 
-**Documents:**
-- [Dataset Card](data/dataset_card.md)
-- [Normalization](docs/design/normalization.md)
-- [Data Mapping](docs/design/data_mapping.md)
-- [Data Dictionary](docs/design/data_dictionary.md)
+- [Dataset card](data/dataset_card.md)
+- [Normalization report](docs/design/normalization.md)
+- [Data mapping](docs/design/data_mapping.md)
+- [Data dictionary](docs/design/data_dictionary.md)
 - [Logical ERD](docs/design/erd.png)
 
-**Raw dataset:** `data/raw/`
+The agricultural survey supports research and data-normalization practice. It should not be described as FoodLink's live donation data.
+
+## 10. References
+
+Research sources and findings are documented in [the research log](docs/research/research_log.md).

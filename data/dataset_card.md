@@ -40,7 +40,6 @@ The source CSV is retained unchanged for Phase II. The 40 exact duplicate rows a
 | Invalid non-empty date strings | 0 |
 | Quantity values less than or equal to zero | 0 |
 | Non-numeric quantity values | 0 |
-| Invalid non-empty date strings | 0 |
 | Leading/trailing whitespace in checked ID, status, unit, category and food-name fields | 0 |
 
 ### Missing values by field

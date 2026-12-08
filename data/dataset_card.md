@@ -39,6 +39,9 @@ The source CSV is retained unchanged for Phase II. The 40 exact duplicate rows a
 | Missing cells | 1,259 of 22,750 |
 | Invalid non-empty date strings | 0 |
 | Quantity values less than or equal to zero | 0 |
+| Non-numeric quantity values | 0 |
+| Invalid non-empty date strings | 0 |
+| Leading/trailing whitespace in checked ID, status, unit, category and food-name fields | 0 |
 
 ### Missing values by field
 
@@ -67,8 +70,15 @@ These missing values are not automatically errors. For example, pending requests
 - There are 40 donor IDs, 24 organization IDs, 5 administrator IDs and 28 food-item names.
 - Each donor ID, organization ID and administrator ID maps consistently to one set of descriptive attributes in this file. Each food-item name maps to one category in this file.
 
+### Text and format checks
+
+- The checked identifier, status, unit, category and food-name fields have no leading or trailing whitespace.
+- The observed controlled values use consistent capitalization (for example, `Pending`, `Approved` and `Rejected`). This check does not prove that every free-text name is spelled correctly.
+- The CSV header begins with a UTF-8 byte-order mark (BOM). Keep the raw file unchanged in Phase II; account for the BOM when reading the first header in a loading script.
+
 ### Date and quantity checks
 
+- All non-empty Quantity values are numeric.
 - Request_Date values parse as dates; observed range: 6 January 2026 to 21 November 2026.
 - Decision_Date has 111 missing values and no invalid non-empty date strings.
 - Expiry_Date values parse as dates; observed range: 11 January 2026 to 14 October 2027.

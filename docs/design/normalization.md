@@ -6,7 +6,7 @@ The source CSV contains 650 rows and 35 columns. One row represents one request 
 
 There are 40 exact duplicate rows, leaving 610 distinct rows after exact-duplicate comparison. They are reported, not removed, in Phase II. The dataset is synthetic demonstration data; the examples below are copied from actual source rows and should not be described as real Rwanda transactions.
 
-The logical design separates the entities and uses junction tables for request-donation matching and donation-dietary-tag associations. The many-to-many request/donation relationship is a design rule for the intended system; the supplied sample itself pairs each distinct request ID with one distinct donation ID. That source pairing is not proof of approval or actual allocation, because the sample includes requests in different decision states.
+The logical design separates the entities and uses a junction table for request-donation matching. Dietary_Tags is retained in the raw source but excluded from the operational design because dietary filtering is not required for the core project. The many-to-many request/donation relationship is a design rule for the intended system; the supplied sample itself pairs each distinct request ID with one distinct donation ID. That source pairing is not proof of approval or actual allocation, because the sample includes requests in different decision states.
 
 ## 2. Unnormalized Form (UNF)
 
@@ -27,7 +27,7 @@ Example source rows (selected columns, copied from the CSV):
 
 A relation is in 1NF when each cell contains one atomic value and each row can be identified.
 
-The comma-separated `Dietary_Tags` value is split into one tag per row in a separate donation-tag relation. The request/donation data is kept as atomic values; the matching relation is identified by the composite key `(Request_ID, Donation_ID)`.
+The project focuses its 1NF implementation on the eight retained tables. Dietary_Tags is not transformed or loaded because dietary filtering is outside the agreed scope. The request/donation data is kept as atomic values; the matching relation is identified by the composite key `(Request_ID, Donation_ID)`.
 
 Example atomic request-donation rows:
 
@@ -38,18 +38,9 @@ Example atomic request-donation rows:
 | REQ0003 | DNT0003 | DON022 | ORG014 | Orange Juice | 50 | litres |
 | REQ0004 | DNT0004 | DON030 | ORG012 | Apples | 10 | kg |
 
-Example rows after splitting the repeating tag values:
 
-| Donation_ID | Tag_Name |
-|---|---|
-| DNT0001 | Gluten-Free |
-| DNT0002 | Vegetarian |
-| DNT0002 | Vegan |
-| DNT0003 | Gluten-Free |
-| DNT0004 | Contains Dairy |
-| DNT0004 | Ready-to-Eat |
 
-**Dependency removed:** the repeating group of dietary tags is removed by storing one tag per donation-tag row. Each field in the resulting relations contains a single value.
+**Scope decision:** the source dietary-tag list is excluded rather than modelled in this version. All fields retained in the operational tables are atomic.
 
 ## 4. Second Normal Form (2NF)
 
@@ -89,7 +80,7 @@ A relation is in 3NF when it is in 2NF and non-key attributes do not depend on o
 
 The 2NF request table still contains organization name, which depends on `Org_ID`, not directly on `Request_ID`. The donation table repeats donor and food-item details. Food category depends on food item, while administrator name and email depend on administrator ID. These transitive dependencies are removed by storing each entity's descriptive attributes in its own table.
 
-The resulting logical tables are:
+The resulting logical design has eight tables:
 
 1. DONOR
 2. COMMUNITY_ORGANIZATION
@@ -99,8 +90,6 @@ The resulting logical tables are:
 6. DONATION
 7. FOOD_REQUEST
 8. REQUEST_DONATION
-9. DIETARY_TAG
-10. DONATION_DIETARY_TAG
 
 ### 3NF sample rows
 
@@ -177,28 +166,7 @@ The generated numeric keys below are **illustrative logical IDs** for showing th
 
 `Record_Status` is stored in DONATION, not in this junction table. It is treated as the lifecycle state of a donation listing. This assumption is supported by the sample pattern: Active records are mostly Available or Collected, and Archived records are Expired or Unavailable. Deactivated records are mixed, so confirm this interpretation against the lecturer's business rules before Phase IV.
 
-**DIETARY_TAG**
-
-| Tag_ID | Tag_Name |
-|---:|---|
-| 1 | Gluten-Free |
-| 2 | Vegetarian |
-| 3 | Vegan |
-| 4 | Contains Dairy |
-| 5 | Ready-to-Eat |
-
-**DONATION_DIETARY_TAG**
-
-| Donation_ID | Tag_ID |
-|---|---:|
-| DNT0001 | 1 |
-| DNT0002 | 2 |
-| DNT0002 | 3 |
-| DNT0003 | 1 |
-| DNT0004 | 4 |
-| DNT0004 | 5 |
-
-**What changed:** donor, organization, administrator, food-item and food-category facts are stored once and referenced by keys. The multi-valued dietary tags are represented through `DIETARY_TAG` and `DONATION_DIETARY_TAG`. The examples now use the same keys and columns as the logical data dictionary and ERD.
+**What changed:** donor, organization, administrator, food-item and food-category facts are stored once and referenced by keys. The multi-valued dietary tags are represented through `DIETARY_TAG` and `DONATION_DIETARY_TAG`. The examples now use the same keys and columns as the revised eight-table logical data dictionary and ERD.
 
 ## 6. Functional dependencies used
 
@@ -209,7 +177,6 @@ The generated numeric keys below are **illustrative logical IDs** for showing th
 - `Donation_ID → Donor_ID, Food_Item_Name, Quantity, Unit, Expiry_Date, Availability_Status, Record_Status`
 - `Request_ID → Request_Date, Request_Status, Decision_Date, Rejection_Reason, Feedback_Message, Org_ID, Admin_ID`
 - `(Request_ID, Donation_ID) → Pickup_Date, Collection_Status`
-- `(Donation_ID, Tag_ID)` identifies one donation-tag association.
 
 These dependencies reflect the supplied file and stated FoodLink workflow. Validate them against the data before adding database constraints in Phase IV.
 
@@ -221,6 +188,6 @@ These dependencies reflect the supplied file and stated FoodLink workflow. Valid
 - One community organization can submit many requests.
 - One administrator can review many requests; a request may be unassigned until reviewed.
 - Requests and donations have a many-to-many relationship resolved by REQUEST_DONATION.
-- Donations and dietary tags have a many-to-many relationship resolved by DONATION_DIETARY_TAG.
+- Dietary_Tags from the source CSV is excluded from the operational schema and retained only in the raw file for traceability.
 
 See [the logical ERD](erd.mmd) and [the data dictionary](data_dictionary.md).

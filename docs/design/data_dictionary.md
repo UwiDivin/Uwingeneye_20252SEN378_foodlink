@@ -72,7 +72,8 @@ Stores each food donation offered by a donor.
 | Quantity | Amount of food offered | — | Yes | No |
 | Unit | Measurement unit for quantity | — | Yes | No |
 | Expiry_Date | Date the food expires | — | Yes | No |
-| Availability_Status | Current donation availability state | — | Yes | No |\n| Record_Status | Lifecycle state of the donation record (Active, Archived or Deactivated) | — | Yes | No |
+| Availability_Status | Current donation availability state | — | Yes | No |
+| Record_Status | Lifecycle state of the donation record (Active, Archived or Deactivated) | — | Yes | No |
 
 ## 7. FOOD_REQUEST
 

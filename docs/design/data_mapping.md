@@ -40,6 +40,10 @@ This document maps all 35 source columns to the logical 3NF design. No source fi
 | Admin_Email | ADMINISTRATOR | Admin_Email | Administrator contact field |
 | Record_Status | DONATION | Record_Status | Treated as the lifecycle state of the donated-food record; this best fits its observed relationship with donation availability in the sample |
 
+## Request-donation row association
+
+Each source row contains both `Request_ID` and `Donation_ID`. Individually, these values identify rows in FOOD_REQUEST and DONATION; together, the pair is also represented by one `(Request_ID, Donation_ID)` row in REQUEST_DONATION. This preserves the source association without claiming that every pair was approved or actually allocated. Request status determines whether fulfilment may proceed.
+
 ## Generated identifiers
 
 The source has names for food items, categories and dietary tags but no separate IDs for them. Phase IV will generate surrogate keys for FOOD_ITEM, FOOD_CATEGORY and DIETARY_TAG. Those keys are implementation identifiers and do not represent missing source values.

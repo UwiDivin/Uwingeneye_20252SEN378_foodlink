@@ -5,23 +5,25 @@
 - **Dataset name:** FoodLink Food Donation and Request Dataset
 - **File name:** `foodlink_food_donation_data.csv`
 - **Repository location:** `data/raw/foodlink_food_donation_data.csv`
-- **Source:** Synthetic demonstration dataset prepared for the FoodLink Rwanda capstone and supplied in this conversation on 8 December 2026.
+- **Source:** Synthetic demonstration dataset supplied for the FoodLink Rwanda capstone on 8 December 2026.
 - **External source link:** None. This is not a downloaded third-party dataset.
-- **Licence:** No third-party licence applies. The dataset is supplied for this academic demonstration; do not represent it as real operational data.
+- **Licence:** No third-party licence applies. It is supplied for this academic demonstration; do not represent it as real operational data.
 - **Format:** CSV
 - **File size:** 303,345 bytes (about 296.2 KiB)
 - **Rows:** 650, including 40 exact duplicate rows
 - **Columns:** 35
 - **Distinct request IDs:** 610
 - **Distinct donation IDs:** 610
-- **Date collected:** Not applicable; this is synthetic demonstration data, not field-collected data.\n- **Date received:** 8 December 2026\n- **GitHub raw-file upload:** Pending; the target repository path is reserved, but the CSV itself is not yet present in GitHub.
+- **Date collected:** Not applicable; this is synthetic demonstration data, not field-collected data.
+- **Date received:** 8 December 2026
+- **GitHub raw-file upload:** Uploaded to `data/raw/foodlink_food_donation_data.csv` on the `main` branch.
 - **What one row represents:** One request paired with one donation record, with donor, recipient organization, administrator, food, decision and collection information.
 
 ## Dataset scope and limitations
 
-The dataset models a FoodLink-style workflow: donors offer food, community organizations submit requests, administrators approve or reject requests, and collection is tracked. It is synthetic demonstration data. The names and contact details are fictional-looking; email addresses use example domains and phone numbers use the +1-555 pattern. Districts such as Westfield, Eastbrook and Southgate are not Rwandan districts. Therefore, the dataset is **not evidence of actual donations in Rwanda** and should only be used to demonstrate data sourcing, normalization and database implementation.
+The dataset models a FoodLink-style workflow: donors offer food, community organizations submit requests, administrators approve or reject requests, and collection is tracked. It is **synthetic demonstration data**, not field-collected records from Rwanda. Names, organizations, contact details and locations are sample values. Email addresses use example domains, phone numbers use the +1-555 pattern, and district labels such as Westfield, Eastbrook and Southgate are not Rwandan districts. Therefore, this dataset cannot be presented as evidence of actual food donations in Rwanda.
 
-The source CSV is retained without cleaning in Phase II. The 40 exact duplicate rows are reported here and will be investigated during Phase IV cleaning. Contact details in this dataset are fabricated examples rather than verified personal contact records.
+The source CSV is retained unchanged for Phase II. The 40 exact duplicate rows are reported, not removed; investigation and cleaning are reserved for Phase IV. The personal/contact-like fields are synthetic examples rather than verified personal data.
 
 ## Data quality assessment (before cleaning)
 
@@ -49,7 +51,7 @@ The source CSV is retained without cleaning in Phase II. The 40 exact duplicate 
 | Collection_Status | 276 |
 | All other 30 fields | 0 |
 
-These missing values are not automatically errors. For example, all 111 pending requests have no decision date or feedback yet. Rejection reasons are absent for approved and pending requests. Pickup and collection fields are absent for pending and rejected requests. Phase IV should still validate these rules before loading.
+These missing values are not automatically errors. For example, pending requests may not yet have decision dates or feedback. Rejection reasons are absent for approved and pending requests. Pickup and collection fields may be absent when no collection has occurred. Phase IV should validate these status-dependent rules before loading.
 
 ### Repeated values and domains
 
@@ -63,7 +65,7 @@ These missing values are not automatically errors. For example, all 111 pending 
 - Unit has 7 values.
 - Dietary_Tags contains comma-separated lists in 453 rows. There are 8 distinct tags after splitting the list values.
 - There are 40 donor IDs, 24 organization IDs, 5 administrator IDs and 28 food-item names.
-- Each donor ID, organization ID and administrator ID maps consistently to one set of descriptive attributes in the supplied rows. Each food-item name maps to one category in this file.
+- Each donor ID, organization ID and administrator ID maps consistently to one set of descriptive attributes in this file. Each food-item name maps to one category in this file.
 
 ### Date and quantity checks
 
@@ -81,6 +83,6 @@ These missing values are not automatically errors. For example, all 111 pending 
 3. Validate status-dependent null rules and date relationships.
 4. Check donor, organization, administrator and food-item identifiers before loading.
 5. Confirm whether the sample's non-Rwandan districts and +1 phone formats should remain as clearly labelled synthetic test values or be replaced with Rwanda-specific demonstration values.
-6. Convert date strings to Oracle DATE values and quantity strings/numbers to an appropriate numeric type during loading.
+6. Convert date strings to Oracle DATE values and quantity values to an appropriate numeric type during loading.
 
 **Important:** No rows have been removed and no source values have been cleaned for this Phase II assessment.

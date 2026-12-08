@@ -22,7 +22,7 @@ Phase II now uses the FoodLink food donation dataset rather than the unrelated R
 
 **Raw dataset location:** `data/raw/foodlink_food_donation_data.csv`. The source CSV has 650 rows and 35 columns. It is synthetic demonstration data, not verified real Rwandan transactions. The dataset card records its quality issues. Phase II does not clean or delete the 40 duplicate rows; cleaning is reserved for Phase IV.
 
-The uploaded CSV still needs to be placed at the raw-data path in the repository. The previous agricultural survey CSV and its Phase II documents have been retired from the active project.
+The raw CSV is already stored at `data/raw/foodlink_food_donation_data.csv`. It remains unchanged for the Phase II assessment.
 
 ## Business process
 

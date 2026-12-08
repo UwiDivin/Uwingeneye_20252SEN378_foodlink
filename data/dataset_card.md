@@ -73,6 +73,7 @@ These missing values are not automatically errors. For example, pending requests
 
 - The checked identifier, status, unit, category and food-name fields have no leading or trailing whitespace.
 - The observed controlled values use consistent capitalization (for example, `Pending`, `Approved` and `Rejected`). This check does not prove that every free-text name is spelled correctly.
+- Donor, organization, food-item and administrator names have no case-only or leading/trailing-space variants when compared after trimming and converting to lowercase. This check does not detect all possible spelling mistakes.
 - The CSV header begins with a UTF-8 byte-order mark (BOM). Keep the raw file unchanged in Phase II; account for the BOM when reading the first header in a loading script.
 
 ### Date and quantity checks

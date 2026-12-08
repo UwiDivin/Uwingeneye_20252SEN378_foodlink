@@ -92,7 +92,7 @@ Stores a request submitted by a community organization and its review informatio
 
 ## 8. REQUEST_DONATION
 
-Resolves the many-to-many matching of requests and donations. The supplied CSV currently contains one donation paired with each distinct request, but the FoodLink workflow can require several donations to fulfil a request or one donation to serve several requests.
+Resolves the many-to-many association between requests and donations. The supplied CSV contains one donation paired with each distinct request, but that source pairing does not prove approval or completed allocation. Only approved requests should proceed to fulfilment and collection. The operational design can support several donations for one request or one donation serving several requests.
 
 | Column | Meaning | Key | Required | Unique |
 |---|---|---|---|---|

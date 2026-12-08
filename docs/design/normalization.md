@@ -168,12 +168,7 @@ The generated numeric keys below are **illustrative logical IDs** for showing th
 
 **REQUEST_DONATION**
 
-| Request_ID | Donation_ID | Record_Status |
-|---|---|---|
-| REQ0001 | DNT0001 | Archived |
-| REQ0002 | DNT0002 | Active |
-| REQ0003 | DNT0003 | Archived |
-| REQ0004 | DNT0004 | Archived |
+| Request_ID | Donation_ID | Pickup_Date | Collection_Status |\n|---|---|---|---|\n| REQ0001 | DNT0001 | — | — |\n| REQ0002 | DNT0002 | — | — |\n| REQ0003 | DNT0003 | — | — |\n| REQ0004 | DNT0004 | — | — |
 
 `Record_Status` is stored in DONATION, not in this junction table. It is treated as the lifecycle state of a donation listing. This assumption is supported by the sample pattern: Active records are mostly Available or Collected, and Archived records are Expired or Unavailable. Deactivated records are mixed, so confirm this interpretation against the lecturer's business rules before Phase IV.
 

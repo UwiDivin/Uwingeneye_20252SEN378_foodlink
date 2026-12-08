@@ -99,7 +99,6 @@ Resolves the many-to-many matching of requests and donations. The supplied CSV c
 | Donation_ID | Matched donation | PK, FK | Yes | Composite key |
 | Pickup_Date | Planned/actual collection date | — | No | No |
 | Collection_Status | Collection progress/status | — | No | No |
-| Record_Status | Source record lifecycle state | — | Yes in source | No |
 
 The composite primary key is `(Request_ID, Donation_ID)`. This table contains only matching and collection attributes.
 

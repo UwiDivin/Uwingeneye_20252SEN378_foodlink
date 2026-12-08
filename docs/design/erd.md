@@ -11,8 +11,6 @@ erDiagram
     ADMINISTRATOR o|--o{ FOOD_REQUEST : reviews
     FOOD_REQUEST ||--o{ REQUEST_DONATION : matched_by
     DONATION ||--o{ REQUEST_DONATION : associated_with
-    DONATION ||--o{ DONATION_DIETARY_TAG : has
-    DIETARY_TAG ||--o{ DONATION_DIETARY_TAG : labels
 
     DONOR {
         string Donor_ID PK
@@ -73,14 +71,6 @@ erDiagram
         date Pickup_Date
         string Collection_Status
     }
-    DIETARY_TAG {
-        int Tag_ID PK
-        string Tag_Name UK
-    }
-    DONATION_DIETARY_TAG {
-        string Donation_ID PK, FK
-        int Tag_ID PK, FK
-    }
 ```
 
-For the full column meanings, keys, required/optional rules and cardinalities, see [data_dictionary.md](data_dictionary.md). The editable Mermaid source is [erd.mmd](erd.mmd).
+For the full column meanings, keys, required/optional rules and cardinalities, see [data_dictionary.md](data_dictionary.md). The editable Mermaid source is [erd.mmd](erd.mmd). The revised design contains eight tables; dietary tags are excluded from the current project scope.

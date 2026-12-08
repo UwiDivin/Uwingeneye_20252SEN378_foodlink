@@ -103,24 +103,6 @@ Resolves the many-to-many association between requests and donations. The suppli
 
 The composite primary key is `(Request_ID, Donation_ID)`. This table contains only matching and collection attributes.
 
-## 9. DIETARY_TAG
-
-Stores the allowed dietary or food-suitability labels.
-
-| Column | Meaning | Key | Required | Unique |
-|---|---|---|---|---|
-| Tag_ID | Generated tag identifier | PK | Yes | Yes |
-| Tag_Name | Dietary/allergen/suitability label | UQ | Yes | Yes |
-
-## 10. DONATION_DIETARY_TAG
-
-Resolves the many-to-many relationship between donations and dietary tags.
-
-| Column | Meaning | Key | Required | Unique |
-|---|---|---|---|---|
-| Donation_ID | Donation associated with the tag | PK, FK | Yes | Composite key |
-| Tag_ID | Dietary tag associated with the donation | PK, FK | Yes | Composite key |
-
 ## Relationships and cardinality
 
 | Parent | Child | Relationship | Optionality |
@@ -132,12 +114,11 @@ Resolves the many-to-many relationship between donations and dietary tags.
 | ADMINISTRATOR | FOOD_REQUEST | 1 to many | An administrator may review zero or many requests; a request may be unassigned or have one administrator |
 | FOOD_REQUEST | REQUEST_DONATION | 1 to many | A request may be matched to zero or many donations |
 | DONATION | REQUEST_DONATION | 1 to many | A donation may be matched to zero or many requests |
-| DONATION | DONATION_DIETARY_TAG | 1 to many | A donation may have zero or many tags |
-| DIETARY_TAG | DONATION_DIETARY_TAG | 1 to many | A tag may describe zero or many donations |
 
 ## Design notes
 
 - IDs are logical identifiers. Surrogate IDs for categories, food items and tags will be generated in Phase IV.
 - Contact fields are not marked unique because the source does not establish that each contact method is globally unique.
-- Request_Donation and Donation_Dietary_Tag are junction tables that resolve many-to-many relationships.
+- REQUEST_DONATION is the junction table that resolves the many-to-many relationship between requests and donations.
+- The source Dietary_Tags field is excluded from the operational schema because dietary filtering is outside the current project scope.
 - Oracle data types, sizes, constraint names and delete actions are deliberately deferred to Phase IV.

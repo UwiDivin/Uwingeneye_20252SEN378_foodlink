@@ -14,7 +14,7 @@
 - **Columns:** 35
 - **Distinct request IDs:** 610
 - **Distinct donation IDs:** 610
-- **Date received:** 8 December 2026
+- **Date collected:** Not applicable; this is synthetic demonstration data, not field-collected data.\n- **Date received:** 8 December 2026\n- **GitHub raw-file upload:** Pending; the target repository path is reserved, but the CSV itself is not yet present in GitHub.
 - **What one row represents:** One request paired with one donation record, with donor, recipient organization, administrator, food, decision and collection information.
 
 ## Dataset scope and limitations

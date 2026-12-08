@@ -11,13 +11,12 @@ FoodLink Rwanda is designed to connect food donors such as restaurants, bakeries
 
 ## Phase II – Data Sourcing, Normalization and Logical Design
 
-Phase II now uses the FoodLink food donation dataset rather than the unrelated Rwanda crop-production survey or the rejected food-bank sample.
-
 - [Dataset card and quality assessment](data/dataset_card.md)
 - [Normalization report (UNF → 1NF → 2NF → 3NF)](docs/design/normalization.md)
 - [Raw-to-3NF field mapping](docs/design/data_mapping.md)
 - [Logical data dictionary](docs/design/data_dictionary.md)
-- [Logical ERD (rendered in GitHub)](docs/design/erd.md)\n- [Editable ERD source (Mermaid)](docs/design/erd.mmd)
+- [Logical ERD (rendered in GitHub)](docs/design/erd.md)
+- [Editable ERD source (Mermaid)](docs/design/erd.mmd)
 - [Logical schema overview](docs/design/foodlink_logical_schema.md)
 
 **Raw dataset location:** `data/raw/foodlink_food_donation_data.csv`. The source CSV has 650 rows and 35 columns. It is synthetic demonstration data, not verified real Rwandan transactions. The dataset card records its quality issues. Phase II does not clean or delete the 40 duplicate rows; cleaning is reserved for Phase IV.

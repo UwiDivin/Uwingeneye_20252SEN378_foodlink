@@ -6,7 +6,7 @@ The source CSV contains 650 rows and 35 columns. One row represents one request 
 
 There are 40 exact duplicate rows, leaving 610 distinct rows after exact-duplicate comparison. They are reported, not removed, in Phase II. The dataset is synthetic demonstration data; the examples below are copied from actual source rows and should not be described as real Rwanda transactions.
 
-The logical design separates the entities and uses junction tables for request-donation matching and donation-dietary-tag associations. The many-to-many request/donation relationship is a design rule for the intended system; the supplied sample itself pairs each distinct request ID with one distinct donation ID.
+The logical design separates the entities and uses junction tables for request-donation matching and donation-dietary-tag associations. The many-to-many request/donation relationship is a design rule for the intended system; the supplied sample itself pairs each distinct request ID with one distinct donation ID. That source pairing is not proof of approval or actual allocation, because the sample includes requests in different decision states.
 
 ## 2. Unnormalized Form (UNF)
 
@@ -53,7 +53,7 @@ Example rows after splitting the repeating tag values:
 
 ## 4. Second Normal Form (2NF)
 
-The 1NF request-donation relation uses the composite key `(Request_ID, Donation_ID)`. Request details depend on `Request_ID` alone, while donation details depend on `Donation_ID` alone. These are partial dependencies, so request and donation details are separated. Matching-specific collection information remains in the junction table.
+The 1NF request-donation relation uses the composite key `(Request_ID, Donation_ID)`. Request details depend on `Request_ID` alone, while donation details depend on `Donation_ID` alone. These are partial dependencies, so request and donation details are separated. The source request-donation association and matching-specific collection information remain in the junction table. A recorded association is not treated as completed allocation; only approved requests may proceed to fulfilment.
 
 ### FOOD_REQUEST (2NF stage)
 

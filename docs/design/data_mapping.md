@@ -30,7 +30,7 @@ This document maps all 35 source columns to the logical 3NF design. No source fi
 | Food_Category | FOOD_CATEGORY | Category_Name | Generate Category_ID; category name is unique in the sample |
 | Quantity | DONATION | Quantity | Numeric quantity; retain source unit separately |
 | Unit | DONATION | Unit | Unit associated with the donated quantity |
-| Dietary_Tags | DONATION_DIETARY_TAG and DIETARY_TAG | Tag_ID / Tag_Name | Split comma-separated values into one association row per tag |
+| Dietary_Tags | Excluded from operational schema | — | Retained in the raw CSV for traceability but not loaded; dietary filtering is outside the current project scope |
 | Expiry_Date | DONATION | Expiry_Date | Convert text to DATE in Phase IV |
 | Availability_Status | DONATION | Availability_Status | Controlled status values |
 | Pickup_Date | REQUEST_DONATION | Pickup_Date | Nullable when no collection date exists |
@@ -52,7 +52,7 @@ The source has names for food items, categories and dietary tags but no separate
 
 - Request_Date, Decision_Date, Expiry_Date and Pickup_Date: text to Oracle DATE.
 - Quantity: validate and load as NUMBER; Unit remains a separate text/code value.
-- Dietary_Tags: split on commas, trim each token and load into DIETARY_TAG plus DONATION_DIETARY_TAG.
+- Dietary_Tags: intentionally excluded from the eight-table operational schema; the original values remain in the unchanged raw CSV.
 - Status and type fields: validate against the observed value lists before adding CHECK constraints.
 - Exact duplicate rows: investigate and remove under a documented Phase IV rule, not during Phase II.
 - Record_Status: retain on DONATION as the lifecycle state of a donation listing, separate from Availability_Status (whether the food is available, collected, expired or unavailable). This is a documented business assumption based on the observed sample pattern.

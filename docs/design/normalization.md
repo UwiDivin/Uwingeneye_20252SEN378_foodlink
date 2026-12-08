@@ -160,15 +160,20 @@ The generated numeric keys below are **illustrative logical IDs** for showing th
 **DONATION**
 
 | Donation_ID | Donor_ID | Food_Item_ID | Quantity | Unit | Availability_Status | Record_Status |
-|---|---|---:|---:|---|---|
-| DNT0001 | DON028 | 101 | 30 | pcs | Expired |
-| DNT0002 | DON007 | 102 | 15 | bottles | Available |
-| DNT0003 | DON022 | 103 | 50 | litres | Expired |
-| DNT0004 | DON030 | 104 | 10 | kg | Expired |
+|---|---|---:|---:|---|---|---|
+| DNT0001 | DON028 | 101 | 30 | pcs | Expired | Archived |
+| DNT0002 | DON007 | 102 | 15 | bottles | Available | Active |
+| DNT0003 | DON022 | 103 | 50 | litres | Expired | Archived |
+| DNT0004 | DON030 | 104 | 10 | kg | Expired | Archived |
 
 **REQUEST_DONATION**
 
-| Request_ID | Donation_ID | Pickup_Date | Collection_Status |\n|---|---|---|---|\n| REQ0001 | DNT0001 | — | — |\n| REQ0002 | DNT0002 | — | — |\n| REQ0003 | DNT0003 | — | — |\n| REQ0004 | DNT0004 | — | — |
+| Request_ID | Donation_ID | Pickup_Date | Collection_Status |
+|---|---|---|---|
+| REQ0001 | DNT0001 | — | — |
+| REQ0002 | DNT0002 | — | — |
+| REQ0003 | DNT0003 | — | — |
+| REQ0004 | DNT0004 | — | — |
 
 `Record_Status` is stored in DONATION, not in this junction table. It is treated as the lifecycle state of a donation listing. This assumption is supported by the sample pattern: Active records are mostly Available or Collected, and Archived records are Expired or Unavailable. Deactivated records are mixed, so confirm this interpretation against the lecturer's business rules before Phase IV.
 

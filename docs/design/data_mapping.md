@@ -51,4 +51,5 @@ The source has names for food items, categories and dietary tags but no separate
 - Dietary_Tags: split on commas, trim each token and load into DIETARY_TAG plus DONATION_DIETARY_TAG.
 - Status and type fields: validate against the observed value lists before adding CHECK constraints.
 - Exact duplicate rows: investigate and remove under a documented Phase IV rule, not during Phase II.
-- Record_Status: retain on DONATION as the lifecycle state of a donation listing, separate from Availability_Status (whether the food is available, collected, expired or unavailable). This is a documented business assumption based on the observed sample pattern.\n- Contact and location values: retain as synthetic examples for this exercise unless the project replaces them with verified Rwanda-specific test values.
+- Record_Status: retain on DONATION as the lifecycle state of a donation listing, separate from Availability_Status (whether the food is available, collected, expired or unavailable). This is a documented business assumption based on the observed sample pattern.
+- Contact and location values: retain as synthetic examples for this exercise unless the project replaces them with verified Rwanda-specific test values.

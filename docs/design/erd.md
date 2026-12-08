@@ -54,7 +54,8 @@ erDiagram
         decimal Quantity
         string Unit
         date Expiry_Date
-        string Availability_Status\n        string Record_Status
+        string Availability_Status
+        string Record_Status
     }
     FOOD_REQUEST {
         string Request_ID PK
@@ -71,7 +72,6 @@ erDiagram
         string Donation_ID PK, FK
         date Pickup_Date
         string Collection_Status
-        string Record_Status
     }
     DIETARY_TAG {
         int Tag_ID PK

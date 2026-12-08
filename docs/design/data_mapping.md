@@ -46,7 +46,7 @@ Each source row contains both `Request_ID` and `Donation_ID`. Individually, thes
 
 ## Generated identifiers
 
-The source has names for food items, categories and dietary tags but no separate IDs for them. Phase IV will generate surrogate keys for FOOD_ITEM, FOOD_CATEGORY and DIETARY_TAG. Those keys are implementation identifiers and do not represent missing source values.
+The source has names for food items and categories but no separate IDs for them. Phase IV will generate surrogate keys for FOOD_ITEM and FOOD_CATEGORY. Dietary_Tags is excluded from the operational schema.
 
 ## Type conversions and cleaning checklist
 

@@ -48,3 +48,9 @@ The logical design will be implemented in the existing Oracle 21c PDB during Pha
 ## Data limitations
 
 The current CSV is synthetic. It contains fictional-looking contact details, +1 phone numbers and district names that are not Rwanda's districts. It is suitable for demonstrating database design and loading workflows only. It must not be presented as field-collected Rwandan data.
+
+## Related dataset reference
+
+Food donation dataset reference repository: https://github.com/anuradha-menon/Food_Donation_App
+
+This repository is listed as a related reference only; it is not the source of the current FoodLink CSV.

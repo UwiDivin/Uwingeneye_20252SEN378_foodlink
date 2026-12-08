@@ -1,97 +1,50 @@
-# FoodLink Rwanda – Community Food Rescue and Redistribution System
+# FoodLink Rwanda – Food Waste Reduction and Redistribution Management System
 
-**Student Name:** Uwingeneye Divin  
+**Student:** Uwingeneye Divin  
 **Student ID:** 20252SEN378  
 **Course:** INSY 8311 – Database Development with PL/SQL  
-**Domain:** Logistics and Supply Chain Management  
-**Innovation:** User Interface – Python Streamlit
+**Academic year:** 2026–2027
 
-## 1. Problem Statement
+## Project purpose
 
-Food waste is a challenge that affects food security and resource management. Restaurants, bakeries, shops and markets may have surplus food that is still safe for consumption, while some community organizations struggle to access sufficient food for the people they support.
+FoodLink Rwanda is designed to connect food donors such as restaurants, bakeries, shops and markets with community organizations that need surplus food. The system supports donor registration, donation records, food requests, request decisions, matching and collection tracking.
 
-FoodLink Rwanda aims to address this problem by connecting food donors with organizations that can redistribute surplus food.
+## Phase II – Data Sourcing, Normalization and Logical Design
 
-## 2. Project Objectives
+Phase II now uses the FoodLink food donation dataset rather than the unrelated Rwanda crop-production survey or the rejected food-bank sample.
 
-### Main Objective
-To develop an Oracle database system that facilitates the management and redistribution of surplus food in Rwanda.
+- [Dataset card and quality assessment](data/dataset_card.md)
+- [Normalization report (UNF → 1NF → 2NF → 3NF)](docs/design/normalization.md)
+- [Raw-to-3NF field mapping](docs/design/data_mapping.md)
+- [Logical data dictionary](docs/design/data_dictionary.md)
+- [Logical ERD source (Mermaid)](docs/design/erd.mmd)
+- [Logical schema overview](docs/design/foodlink_logical_schema.md)
 
-### Specific Objectives
-- To register food donors and community organizations.
-- To manage surplus food donations and inventory.
-- To manage food requests and approvals.
-- To track food collection and distribution.
-- To reduce food waste and support food redistribution.
+**Raw dataset location:** `data/raw/foodlink_food_donation_data.csv`. The source CSV has 650 rows and 35 columns. It is synthetic demonstration data, not verified real Rwandan transactions. The dataset card records its quality issues. Phase II does not clean or delete the 40 duplicate rows; cleaning is reserved for Phase IV.
 
-## 3. Data Sources
+The uploaded CSV still needs to be placed at the raw-data path in the repository. The previous agricultural survey CSV and its Phase II documents have been retired from the active project.
 
-- **Rwanda Seasonal Agricultural Survey 2024, Season C – Crop Production:** retained as the Phase II agricultural data sourcing and normalization exercise. It describes crop production, not FoodLink donation transactions or community requests.
-- **Food Bank Inventory and Distributions Dataset:** selected as the operational reference dataset because it contains donors, donations, food items, inventory lots, partner agencies and allocations. Its records are synthetic and not Rwanda-specific.
-- **FoodLink FOOD_REQUESTS records:** this is a project-specific extension because the selected reference dataset does not contain a community-request table. Demonstration records must be clearly labelled as synthetic test data unless real records are collected.
+## Business process
 
-See the [agricultural dataset card](data/dataset_card.md), [operational dataset card](data/foodlink_operational_dataset_card.md), and [research log](docs/research/research_log.md) for source details.
+1. Food donors register surplus food.
+2. Community organizations submit requests.
+3. An administrator reviews each request and records its decision.
+4. Approved requests are matched with available donations.
+5. Collection is scheduled and tracked.
 
-## 4. Operational Database Design
+[View the business process diagram](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&edit=_blank&layers=1&nav=1&dark=auto#G1P3N2LNxpyAOMClsMVGoV8N-mAbsGC6k3)
 
-The FoodLink operational design is documented separately in [FoodLink operational schema](docs/design/foodlink_operational_schema.md). It proposes seven tables: DONORS, ORGANIZATIONS, FOOD_ITEMS, DONATIONS, INVENTORY_LOTS, FOOD_REQUESTS and DISTRIBUTIONS.
+## Planned implementation
 
-The reference dataset supplies synthetic donor, donation, item, lot, agency and allocation records. FOOD_REQUESTS is added for the FoodLink workflow and requires clearly labelled test data or real records collected from participating organizations. The operational schema must be checked against the actual CSV headers and the lecturer's requirements before Oracle import or implementation.
+The logical design will be implemented in the existing Oracle 21c PDB during Phase IV. Phase V and VI will add PL/SQL procedures, functions, packages, cursors, triggers and auditing. The planned innovation layer is a Python Streamlit interface.
 
-## 5. Planned PL/SQL Features
+## Technology
 
-- Procedures for registering donations and processing requests.
-- Functions for calculating available food quantities.
-- Cursors for generating distribution reports.
-- Packages for organizing business operations.
-- Triggers for enforcing business rules.
-- Exception handling for invalid transactions.
-- Audit logs for tracking database activities.
-
-## 6. Planned Innovation
-
-A web-based interactive application developed using Python Streamlit and connected to Oracle 21c.
-
-The application will provide donation management, inventory tracking, food request processing, distribution monitoring and expiry notifications.
-
-## 7. Technologies
-
-- Oracle Database 21c
-- PL/SQL
-- Python
-- Streamlit
+- Oracle Database 21c and PL/SQL
+- SQL Developer / SQL*Plus
+- Python and Streamlit
 - Git and GitHub
 
-## 8. Business Process Modelling
+## Data limitations
 
-### Process Description
-Food Request Management explains how community organizations check available food, submit food requests, and receive approval or rejection feedback through FoodLink Rwanda.
-
-### Modelling Tool
-draw.io (diagrams.net)
-
-### Business Process Diagram
-[View the published business process diagram](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&dark=auto#G1P3N2LNxpyAOMClsMVGoV8N-mAbsGC6k3)
-
-[Download the business process diagram (PDF)](business_process/business_process_diagram.pdf)
-
-[View the business process explanation (PDF)](business_process/business_process_explanation.pdf)
-
-## 9. Phase II – Data Sourcing and Normalization
-
-The Phase II documents organize the Rwanda Seasonal Agricultural Survey 2024, Season C dataset into nine related agricultural-survey tables. This work is retained as the agricultural data sourcing and normalization exercise; it is not FoodLink's operational donation database.
-
-- [Agricultural dataset card](data/dataset_card.md)
-- [Agricultural normalization report](docs/design/normalization.md)
-- [Agricultural data mapping](docs/design/data_mapping.md)
-- [Agricultural data dictionary](docs/design/data_dictionary.md)
-- [Agricultural logical ERD](docs/design/erd.png)
-
-The operational reference dataset and FoodLink schema are documented separately:
-
-- [Operational dataset card](data/foodlink_operational_dataset_card.md)
-- [FoodLink operational schema and 3NF rationale](docs/design/foodlink_operational_schema.md)
-
-## 10. References
-
-Research sources and findings are documented in [the research log](docs/research/research_log.md).
+The current CSV is synthetic. It contains fictional-looking contact details, +1 phone numbers and district names that are not Rwanda's districts. It is suitable for demonstrating database design and loading workflows only. It must not be presented as field-collected Rwandan data.

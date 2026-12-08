@@ -1,187 +1,54 @@
-# Data Mapping – Rwanda Crop Production Dataset
+# FoodLink Raw-to-3NF Data Mapping
 
-This document shows where each of the 102 original dataset fields is stored in the normalized FoodLink research database design. Fields are either transferred directly, reorganized into related tables, or converted into separate records.
+This document maps all 35 source columns to the logical 3NF design. No source field is silently discarded. The mapping is based on the uploaded CSV and the design assumptions recorded in [normalization.md](normalization.md).
 
-## 1. Location and survey information
+| Source column | 3NF table | 3NF column | Notes |
+|---|---|---|---|
+| Request_ID | FOOD_REQUEST | Request_ID | Request primary key |
+| Request_Date | FOOD_REQUEST | Request_Date | Convert text to DATE in Phase IV |
+| Request_Status | FOOD_REQUEST | Request_Status | Controlled status values |
+| Decision_Date | FOOD_REQUEST | Decision_Date | Nullable while pending |
+| Rejection_Reason | FOOD_REQUEST | Rejection_Reason | Nullable unless rejected |
+| Feedback_Message | FOOD_REQUEST | Feedback_Message | Nullable until feedback is recorded |
+| Donor_ID | DONOR | Donor_ID | Donor primary key |
+| Donor_Name | DONOR | Donor_Name | Donor descriptive attribute |
+| Donor_Type | DONOR | Donor_Type | Donor category/type |
+| Donor_Email | DONOR | Donor_Email | Contact field; sample uses example domains |
+| Donor_Phone | DONOR | Donor_Phone | Contact field; sample uses +1-555 numbers |
+| Donor_Address | DONOR | Donor_Address | Donor address |
+| Donor_District | DONOR | Donor_District | District/location label; sample labels are not Rwandan districts |
+| Org_ID | COMMUNITY_ORGANIZATION | Org_ID | Organization primary key |
+| Org_Name | COMMUNITY_ORGANIZATION | Org_Name | Organization descriptive attribute |
+| Org_Type | COMMUNITY_ORGANIZATION | Org_Type | Organization category |
+| Org_Contact_Person | COMMUNITY_ORGANIZATION | Contact_Person | Contact person |
+| Org_Email | COMMUNITY_ORGANIZATION | Org_Email | Contact field |
+| Org_Phone | COMMUNITY_ORGANIZATION | Org_Phone | Contact field |
+| Org_Address | COMMUNITY_ORGANIZATION | Org_Address | Organization address |
+| Org_District | COMMUNITY_ORGANIZATION | Org_District | District/location label |
+| Donation_ID | DONATION | Donation_ID | Donation primary key |
+| Food_Item | FOOD_ITEM | Food_Item_Name | Generate Food_Item_ID as a surrogate key in Phase IV |
+| Food_Category | FOOD_CATEGORY | Category_Name | Generate Category_ID; category name is unique in the sample |
+| Quantity | DONATION | Quantity | Numeric quantity; retain source unit separately |
+| Unit | DONATION | Unit | Unit associated with the donated quantity |
+| Dietary_Tags | DONATION_DIETARY_TAG and DIETARY_TAG | Tag_ID / Tag_Name | Split comma-separated values into one association row per tag |
+| Expiry_Date | DONATION | Expiry_Date | Convert text to DATE in Phase IV |
+| Availability_Status | DONATION | Availability_Status | Controlled status values |
+| Pickup_Date | REQUEST_DONATION | Pickup_Date | Nullable when no collection date exists |
+| Collection_Status | REQUEST_DONATION | Collection_Status | Nullable when no collection status exists |
+| Admin_ID | ADMINISTRATOR and FOOD_REQUEST | Admin_ID | Administrator primary key, referenced by request |
+| Admin_Name | ADMINISTRATOR | Admin_Name | Administrator descriptive attribute |
+| Admin_Email | ADMINISTRATOR | Admin_Email | Administrator contact field |
+| Record_Status | REQUEST_DONATION | Record_Status | Retained as source-record/match lifecycle status; confirm its business meaning before Phase IV |
 
-| Original field | Target table | Target column |
-|---|---|---|
-| id | CROP_RECORD | record_id |
-| segment_id | SURVEY_SEGMENT | segment_id |
-| s1q1 | PROVINCE | province_code |
-| s1q2 | DISTRICT | district_code |
-| s1q3 | SURVEY_SEGMENT | stratum_code |
-| s1q4 | SURVEY_SEGMENT | survey_segment_number |
+## Generated identifiers
 
-Province and district names are obtained from the dataset metadata because the raw CSV contains their codes.
+The source has names for food items, categories and dietary tags but no separate IDs for them. Phase IV will generate surrogate keys for FOOD_ITEM, FOOD_CATEGORY and DIETARY_TAG. Those keys are implementation identifiers and do not represent missing source values.
 
-## 2. Farmer information
+## Type conversions and cleaning checklist
 
-| Original field | Target table | Target column |
-|---|---|---|
-| s1q6 | CROP_RECORD | farmer_identifier |
-| s1q7 | CROP_RECORD | farmer_type |
-| s1q8 | CROP_RECORD | farmer_gender |
-| s1q9 | CROP_RECORD | farmer_age |
-| s1q14 | CROP_RECORD | farmer_responded |
-| s1q17 | CROP_RECORD | respondent_relationship |
-| s1q17_o | CROP_RECORD | other_relationship |
-
-## 3. Plot and crop information
-
-| Original field | Target table | Target column |
-|---|---|---|
-| s2q1 | CROP_RECORD | plot_number |
-| s2q2 | CROP_RECORD | plot_size_sqm |
-| s2q3 | CROP_RECORD | main_crop_count |
-| s2q4 | CROP_RECORD | crop_code |
-| s2q4_o | CROP_RECORD | other_crop_name |
-| s2q5 | CROP_RECORD | perennial_plant_count |
-| s2q6 | CROP_RECORD | perennial_plants_to_harvest |
-| s3q2_1 | CROP_RECORD | crop_proportion_percent |
-| s3q2_2 | CROP_RECORD | crop_proportion_code |
-| s3q3_1 | CROP_RECORD | crop_density_percent |
-| s3q3_2 | CROP_RECORD | crop_density_code |
-| s2q7 | CROP_RECORD | planting_period_code |
-| s2q8 | CROP_RECORD | harvesting_period_code |
-
-## 4. Seed information
-
-General seed information remains in CROP_RECORD. Individual seed measurements are moved into SEED_USE.
-
-| Original field | Target table | Target column |
-|---|---|---|
-| s2q9 | CROP_RECORD | improved_seed_used |
-| s2q10 | CROP_RECORD | improved_seed_source |
-| s2q10_o | CROP_RECORD | other_seed_source |
-| s2q11 | CROP_RECORD | seed_type_code |
-| s2q12 | CROP_RECORD | seed_for_current_season |
-| s2q13_1 | SEED_USE | seed_unit (traditional seed) |
-| s2q13_2 | SEED_USE | quantity_sown (traditional seed) |
-| s2q14 | SEED_USE | quantity_purchased (traditional seed) |
-| s2q15 | SEED_USE | seed_cost_rwf (traditional seed) |
-| s2q16_1 | SEED_USE | seed_unit (improved seed) |
-| s2q16_2 | SEED_USE | quantity_sown (improved seed) |
-| s2q17 | SEED_USE | quantity_purchased (improved seed) |
-| s2q18 | SEED_USE | seed_cost_rwf (improved seed) |
-
-The seed type in SEED_USE distinguishes traditional seed from improved seed.
-
-## 5. Harvest and production information
-
-| Original field | Target table | Target column |
-|---|---|---|
-| s2q19_1 | CROP_RECORD | harvested_quantity_unit |
-| s2q19_3 | CROP_RECORD | already_harvested_quantity |
-| s2q20_2 | CROP_RECORD | remaining_to_harvest_kg |
-| s2q21 | CROP_RECORD | total_season_harvest_kg |
-| s2q22_status | CROP_RECORD | production_change_status |
-| s2q23 | CROP_RECORD | total_produced_kg |
-| harvested_area | CROP_RECORD | harvested_area |
-| yield | CROP_RECORD | crop_yield |
-
-## 6. Production reasons
-
-Each reported reason becomes a separate row in PRODUCTION_REASON. The reason position preserves its original order.
-
-| Original field | Target table | Target column |
-|---|---|---|
-| s2q22_1 | PRODUCTION_REASON | reason_code (position 1) |
-| s2q22_2 | PRODUCTION_REASON | reason_code (position 2) |
-| s2q22_3 | PRODUCTION_REASON | reason_code (position 3) |
-| s2q22_3_o | PRODUCTION_REASON | other_reason_details |
-| s2q22_disease | CROP_RECORD | disease_details |
-
-## 7. Harvest allocation information
-
-Each type of harvest use becomes a separate row in HARVEST_ALLOCATION.
-
-| Original field | Target table | Target column |
-|---|---|---|
-| s2q24 | HARVEST_ALLOCATION | quantity_kg (transformed) |
-| s2q25 | HARVEST_ALLOCATION | quantity_kg (sold) |
-| s2q26 | CROP_RECORD | selling_place |
-| s2q26_o | CROP_RECORD | other_selling_place |
-| s2q27 | CROP_RECORD | selling_price_per_kg |
-| s2q28 | HARVEST_ALLOCATION | quantity_kg (own consumption) |
-| s2q29 | HARVEST_ALLOCATION | quantity_kg (wages) |
-| s2q30 | HARVEST_ALLOCATION | quantity_kg (farm rent) |
-| s2q31 | HARVEST_ALLOCATION | quantity_kg (gifts) |
-| s2q32 | HARVEST_ALLOCATION | quantity_kg (exchanged products) |
-| s2q33 | HARVEST_ALLOCATION | quantity_kg (seeds) |
-| s2q34 | HARVEST_ALLOCATION | quantity_kg (fodder) |
-| s2q35 | HARVEST_ALLOCATION | quantity_kg (stock) |
-| s2q39 | HARVEST_ALLOCATION | quantity_kg (other uses) |
-
-The allocation type identifies the purpose of each quantity.
-
-## 8. Storage information
-
-| Original field | Target table | Target column |
-|---|---|---|
-| s2q36 | STORAGE | facility_type |
-| s2q36_o | STORAGE | other_facility |
-| s2q37 | STORAGE | public_storage_quantity_kg |
-
-## 9. Crop loss information
-
-Each loss cause or stage becomes a separate row in LOSS_STAGE.
-
-| Original field | Target table | Target column |
-|---|---|---|
-| s2q38 | LOSS_STAGE | quantity_kg (total damaged harvest) |
-| s2q40 | LOSS_STAGE | quantity_kg (theft) |
-| s2q41 | LOSS_STAGE | quantity_kg (insects and pests) |
-| s2q42 | LOSS_STAGE | quantity_kg (birds and animals) |
-| s2q43 | LOSS_STAGE | quantity_kg (fallen stalks) |
-| s2q44 | LOSS_STAGE | quantity_kg (harvesting) |
-| s2q45 | LOSS_STAGE | quantity_kg (transport) |
-| s2q46 | LOSS_STAGE | quantity_kg (storage) |
-| s2q47 | LOSS_STAGE | quantity_kg (processing) |
-| s2q48 | LOSS_STAGE | quantity_kg (packaging) |
-| s2q49 | LOSS_STAGE | quantity_kg (sales) |
-
-## 10. Ratios and survey measures
-
-| Original field | Target table | Target column |
-|---|---|---|
-| sold_ratio | HARVEST_ALLOCATION | allocation_ratio (sold) |
-| consum_ratio | HARVEST_ALLOCATION | allocation_ratio (own consumption) |
-| wage_ratio | HARVEST_ALLOCATION | allocation_ratio (wages) |
-| rent_ratio | HARVEST_ALLOCATION | allocation_ratio (farm rent) |
-| gift_ratio | HARVEST_ALLOCATION | allocation_ratio (gifts) |
-| exchanged_ratio | HARVEST_ALLOCATION | allocation_ratio (exchanged products) |
-| seed_ratio | HARVEST_ALLOCATION | allocation_ratio (seeds) |
-| feed_ratio | HARVEST_ALLOCATION | allocation_ratio (fodder) |
-| stock_ratio | HARVEST_ALLOCATION | allocation_ratio (stock) |
-| lost_ratio | LOSS_STAGE | loss_ratio (overall loss) |
-| other_ratio | HARVEST_ALLOCATION | allocation_ratio (other uses) |
-| post_harvest | CROP_RECORD | post_harvest_measure |
-| production_harvestinglos | CROP_RECORD | production_harvesting_loss |
-| harvesting_ratio | LOSS_STAGE | loss_ratio (harvesting) |
-| transport_ratio | LOSS_STAGE | loss_ratio (transport) |
-| storage_ratio | LOSS_STAGE | loss_ratio (storage) |
-| processing_ratio | LOSS_STAGE | loss_ratio (processing) |
-| packaging_ratio | LOSS_STAGE | loss_ratio (packaging) |
-| sales_ratio | LOSS_STAGE | loss_ratio (sales) |
-| weight_plot | CROP_RECORD | plot_weight |
-| aweight | CROP_RECORD | analysis_weight |
-| cropcategory | CROP_RECORD | crop_category_code |
-
-## 11. Data transformations
-
-The following changes are made when transferring the original fields:
-
-1. The original `id` becomes `record_id` and remains the primary key of CROP_RECORD.
-2. Location codes are separated into PROVINCE, DISTRICT and SURVEY_SEGMENT instead of being repeated in every crop record.
-3. Seed measurements are converted into separate SEED_USE records for traditional and improved seeds.
-4. Harvest quantities and their ratios are organized by allocation type in HARVEST_ALLOCATION.
-5. Crop losses are organized by cause or stage in LOSS_STAGE.
-6. Production reasons are converted into separate PRODUCTION_REASON records, preserving their original order.
-7. Original survey codes are retained as codes rather than replaced with invented descriptions.
-8. Province and district names are added from the dataset metadata.
-9. Original measurement units are retained. Quantities are not converted to kilograms unless the source field is already measured in kilograms.
-
-## 12. Fields not transferred
-
-No original dataset field is intentionally discarded in this mapping. All 102 fields are assigned to a target table or column. Some fields are reorganized into multiple related records rather than kept as separate columns.
+- Request_Date, Decision_Date, Expiry_Date and Pickup_Date: text to Oracle DATE.
+- Quantity: validate and load as NUMBER; Unit remains a separate text/code value.
+- Dietary_Tags: split on commas, trim each token and load into DIETARY_TAG plus DONATION_DIETARY_TAG.
+- Status and type fields: validate against the observed value lists before adding CHECK constraints.
+- Exact duplicate rows: investigate and remove under a documented Phase IV rule, not during Phase II.
+- Contact and location values: retain as synthetic examples for this exercise unless the project replaces them with verified Rwanda-specific test values.

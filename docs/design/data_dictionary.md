@@ -1,167 +1,143 @@
-# Data Dictionary – Rwanda Crop Production Dataset
+# FoodLink Logical Data Dictionary (3NF)
 
-This data dictionary describes the tables designed from the Rwanda Seasonal Agricultural Survey 2024, Season C dataset. The design separates repeated information into related tables to reduce duplication and support normalization.
+This is the Phase II logical dictionary. It records meanings, keys, required/optional status and uniqueness. Oracle data types and column sizes are intentionally omitted; those belong in Phase IV.
 
-## 1. PROVINCE
+## 1. DONOR
 
-Stores Rwanda's provinces.
-
-| Column | Meaning | Key | Required | Unique |
-|---|---|---|---|---|
-| province_code | Province identification code | PK | Yes | Yes |
-| province_name | Province name | — | Yes | Yes |
-
-## 2. DISTRICT
-
-Stores districts and the provinces they belong to.
+Stores businesses or individuals that offer surplus food.
 
 | Column | Meaning | Key | Required | Unique |
 |---|---|---|---|---|
-| district_code | District identification code | PK | Yes | Yes |
-| province_code | Province the district belongs to | FK | Yes | No |
-| district_name | District name | — | Yes | Yes |
+| Donor_ID | Donor identifier | PK | Yes | Yes |
+| Donor_Name | Donor or business name | — | Yes | No |
+| Donor_Type | Type of donor | — | Yes | No |
+| Donor_Email | Contact email | — | No | No |
+| Donor_Phone | Contact phone | — | No | No |
+| Donor_Address | Street/address details | — | No | No |
+| Donor_District | District/location | — | No | No |
 
-## 3. SURVEY_SEGMENT
+## 2. COMMUNITY_ORGANIZATION
 
-Stores survey segment locations and classifications.
-
-| Column | Meaning | Key | Required | Unique |
-|---|---|---|---|---|
-| segment_id | Survey segment identifier | PK | Yes | Yes |
-| district_code | District where the segment is located | FK | Yes | No |
-| stratum_code | Survey area classification | — | Yes | No |
-| survey_segment_number | Segment number within the survey | — | Yes | No |
-
-## 4. CROP_RECORD
-
-Stores the main farmer, plot, crop and production information for each original survey record.
+Stores recipient organizations that submit food requests.
 
 | Column | Meaning | Key | Required | Unique |
 |---|---|---|---|---|
-| record_id | Original dataset row identifier | PK | Yes | Yes |
-| segment_id | Survey segment linked to the record | FK | Yes | No |
-| farmer_identifier | Farmer identification number | — | Yes | No |
-| farmer_type | Type of farmer | — | Yes | No |
-| farmer_gender | Farmer's gender code | — | No | No |
-| farmer_age | Farmer's age | — | No | No |
-| farmer_responded | Indicates whether the farmer answered personally | — | No | No |
-| respondent_relationship | Relationship of respondent to farmer | — | No | No |
-| other_relationship | Other respondent relationship description | — | No | No |
-| plot_number | Plot identification number | — | Yes | No |
-| plot_size_sqm | Plot size in square metres | — | No | No |
-| main_crop_count | Number of main crops on the plot | — | No | No |
-| crop_code | Crop identification code | — | Yes | No |
-| other_crop_name | Description when another crop is specified | — | No | No |
-| perennial_plant_count | Number of perennial plants on the plot | — | No | No |
-| perennial_plants_to_harvest | Number of perennial plants to be harvested | — | No | No |
-| crop_proportion_percent | Proportion of the main crop in the plot | — | No | No |
-| crop_proportion_code | Crop proportion classification code | — | No | No |
-| crop_density_percent | Crop density percentage | — | No | No |
-| crop_density_code | Crop density classification code | — | No | No |
-| planting_period_code | Planting period code | — | No | No |
-| harvesting_period_code | Harvesting period code | — | No | No |
-| improved_seed_used | Indicates whether improved seed was used | — | No | No |
-| improved_seed_source | Source of improved seed | — | No | No |
-| other_seed_source | Description of another seed source | — | No | No |
-| seed_type_code | Seed type reported by the farmer | — | No | No |
-| seed_for_current_season | Indicates whether seed was for the current season | — | No | No |
-| already_harvested_kg | Quantity already harvested in kilograms | — | No | No |
-| remaining_to_harvest_kg | Quantity remaining to be harvested in kilograms | — | No | No |
-| total_season_harvest_kg | Total harvest quantity for the season in kilograms | — | No | No |
-| production_change_status | Comparison of production with the previous year | — | No | No |
-| total_produced_kg | Total quantity produced or expected in kilograms | — | No | No |
-| selling_place | Place where the crop is sold | — | No | No |
-| other_selling_place | Description of another selling place | — | No | No |
-| selling_price_per_kg | Selling price per kilogram in Rwandan francs | — | No | No |
-| total_damaged_harvest_kg | Total damaged harvest or estimated loss in kilograms | — | No | No |
-| harvested_area | Area harvested | — | No | No |
-| crop_yield | Crop yield at plot level | — | No | No |
-| post_harvest_measure | Dataset's post-harvest summary measure | — | No | No |
-| production_harvesting_loss | Dataset's production and harvesting loss measure | — | No | No |
-| plot_weight | Survey plot weight | — | No | No |
-| analysis_weight | Survey analysis weight | — | No | No |
-| crop_category_code | General crop category code | — | No | No |
-| disease_details | Description of reported crop disease or pests | — | No | No |
+| Org_ID | Organization identifier | PK | Yes | Yes |
+| Org_Name | Organization name | — | Yes | No |
+| Org_Type | Organization type | — | Yes | No |
+| Contact_Person | Organization contact person | — | No | No |
+| Org_Email | Organization email | — | No | No |
+| Org_Phone | Organization phone | — | No | No |
+| Org_Address | Organization address | — | No | No |
+| Org_District | Organization district/location | — | No | No |
 
-## 5. SEED_USE
+## 3. ADMINISTRATOR
 
-Stores seed information as separate records for traditional and improved seeds.
+Stores administrators who review requests.
 
 | Column | Meaning | Key | Required | Unique |
 |---|---|---|---|---|
-| seed_use_id | Seed-use record identifier | PK | Yes | Yes |
-| record_id | Crop record linked to the seed information | FK | Yes | No |
-| seed_type | Traditional or improved seed | — | Yes | No |
-| seed_unit | Unit used to measure the seed | — | No | No |
-| quantity_sown | Quantity of seed sown | — | No | No |
-| quantity_purchased | Quantity of seed purchased or reported as purchased/sown | — | No | No |
-| seed_cost_rwf | Cost of the seed in Rwandan francs | — | No | No |
+| Admin_ID | Administrator identifier | PK | Yes | Yes |
+| Admin_Name | Administrator name | — | Yes | No |
+| Admin_Email | Administrator email | — | No | No |
 
-Each crop record can have up to two seed-use records: one for traditional seed and one for improved seed.
+## 4. FOOD_CATEGORY
 
-## 6. HARVEST_ALLOCATION
-
-Stores how the harvested crop is used or distributed. Each type of use is stored as a separate record.
+Stores food categories separately from food-item names.
 
 | Column | Meaning | Key | Required | Unique |
 |---|---|---|---|---|
-| allocation_id | Harvest allocation identifier | PK | Yes | Yes |
-| record_id | Crop record linked to the allocation | FK | Yes | No |
-| allocation_type | Purpose for which the harvest is used | — | Yes | No |
-| quantity_kg | Quantity allocated in kilograms | — | No | No |
-| allocation_ratio | Proportion allocated to this purpose | — | No | No |
+| Category_ID | Generated category identifier | PK | Yes | Yes |
+| Category_Name | Category label | UQ | Yes | Yes |
 
-Allocation types include transformed, sold, own consumption, wages, farm rent, gifts, exchanged products, seeds, fodder, stock and other uses.
+## 5. FOOD_ITEM
 
-## 7. LOSS_STAGE
-
-Stores crop losses according to the stage or cause of loss.
+Stores the catalogue of food-item names and their category.
 
 | Column | Meaning | Key | Required | Unique |
 |---|---|---|---|---|
-| loss_id | Loss record identifier | PK | Yes | Yes |
-| record_id | Crop record linked to the loss | FK | Yes | No |
-| loss_type | Stage or cause of crop loss | — | Yes | No |
-| quantity_kg | Quantity lost in kilograms | — | No | No |
-| loss_ratio | Proportion of crop lost at that stage | — | No | No |
+| Food_Item_ID | Generated food-item identifier | PK | Yes | Yes |
+| Food_Item_Name | Food name from the source | UQ | Yes | Yes |
+| Category_ID | Category of the food item | FK | Yes | No |
 
-Loss types include theft, insects and pests, birds and animals, fallen stalks, harvesting, transport, storage, processing, packaging and sales.
+## 6. DONATION
 
-## 8. PRODUCTION_REASON
-
-Stores the reasons given for changes in crop production.
+Stores each food donation offered by a donor.
 
 | Column | Meaning | Key | Required | Unique |
 |---|---|---|---|---|
-| reason_id | Production reason record identifier | PK | Yes | Yes |
-| record_id | Crop record linked to the reason | FK | Yes | No |
-| reason_position | Position of the reason in the original survey | — | Yes | No |
-| reason_code | Code describing the production change reason | — | Yes | No |
-| other_reason_details | Other reason description, where provided | — | No | No |
+| Donation_ID | Donation identifier | PK | Yes | Yes |
+| Donor_ID | Donor who offered the food | FK | Yes | No |
+| Food_Item_ID | Food item being donated | FK | Yes | No |
+| Quantity | Amount of food offered | — | Yes | No |
+| Unit | Measurement unit for quantity | — | Yes | No |
+| Expiry_Date | Date the food expires | — | Yes | No |
+| Availability_Status | Current donation availability state | — | Yes | No |
 
-A crop record can have up to three production reasons. The position preserves the order in which they were recorded.
+## 7. FOOD_REQUEST
 
-## 9. STORAGE
-
-Stores information about the facility used to store harvested crops.
+Stores a request submitted by a community organization and its review information.
 
 | Column | Meaning | Key | Required | Unique |
 |---|---|---|---|---|
-| storage_id | Storage record identifier | PK | Yes | Yes |
-| record_id | Crop record linked to the storage information | FK | Yes | No |
-| facility_type | Type of storage facility used | — | No | No |
-| other_facility | Description of another storage facility | — | No | No |
-| public_storage_quantity_kg | Quantity stored in public storage in kilograms | — | No | No |
+| Request_ID | Request identifier | PK | Yes | Yes |
+| Org_ID | Organization submitting the request | FK | Yes | No |
+| Admin_ID | Administrator assigned to review it | FK | No (until assigned) | No |
+| Request_Date | Date submitted | — | Yes | No |
+| Request_Status | Pending, Approved or Rejected | — | Yes | No |
+| Decision_Date | Date the request was decided | — | No while pending | No |
+| Rejection_Reason | Reason for rejection | — | No unless rejected | No |
+| Feedback_Message | Message sent to the organization | — | No | No |
 
-## Relationships
+## 8. REQUEST_DONATION
 
-- One province can have many districts.
-- One district can have many survey segments.
-- One survey segment can have many crop records.
-- One crop record can have many seed-use records.
-- One crop record can have many harvest-allocation records.
-- One crop record can have many loss-stage records.
-- One crop record can have many production-reason records.
-- One crop record can have one storage record.
+Resolves the many-to-many matching of requests and donations. The supplied CSV currently contains one donation paired with each distinct request, but the FoodLink workflow can require several donations to fulfil a request or one donation to serve several requests.
 
-**Note:** PK means Primary Key and FK means Foreign Key. Required and unique constraints describe the intended database design. Optional source values may remain empty when the survey did not collect an answer. Oracle data types and sizes will be decided during physical database design.
+| Column | Meaning | Key | Required | Unique |
+|---|---|---|---|---|
+| Request_ID | Matched request | PK, FK | Yes | Composite key |
+| Donation_ID | Matched donation | PK, FK | Yes | Composite key |
+| Pickup_Date | Planned/actual collection date | — | No | No |
+| Collection_Status | Collection progress/status | — | No | No |
+| Record_Status | Source record lifecycle state | — | Yes in source | No |
+
+The composite primary key is `(Request_ID, Donation_ID)`. The meaning of Record_Status should be confirmed before implementation.
+
+## 9. DIETARY_TAG
+
+Stores the allowed dietary or food-suitability labels.
+
+| Column | Meaning | Key | Required | Unique |
+|---|---|---|---|---|
+| Tag_ID | Generated tag identifier | PK | Yes | Yes |
+| Tag_Name | Dietary/allergen/suitability label | UQ | Yes | Yes |
+
+## 10. DONATION_DIETARY_TAG
+
+Resolves the many-to-many relationship between donations and dietary tags.
+
+| Column | Meaning | Key | Required | Unique |
+|---|---|---|---|---|
+| Donation_ID | Donation associated with the tag | PK, FK | Yes | Composite key |
+| Tag_ID | Dietary tag associated with the donation | PK, FK | Yes | Composite key |
+
+## Relationships and cardinality
+
+| Parent | Child | Relationship | Optionality |
+|---|---|---|---|
+| DONOR | DONATION | 1 to many | A donor may have zero or many donations; each donation has one donor |
+| FOOD_CATEGORY | FOOD_ITEM | 1 to many | A category may classify zero or many items; each item has one category |
+| FOOD_ITEM | DONATION | 1 to many | An item may appear in zero or many donations; each donation has one item |
+| COMMUNITY_ORGANIZATION | FOOD_REQUEST | 1 to many | An organization may submit zero or many requests; each request belongs to one organization |
+| ADMINISTRATOR | FOOD_REQUEST | 1 to many | An administrator may review zero or many requests; a request may be unassigned or have one administrator |
+| FOOD_REQUEST | REQUEST_DONATION | 1 to many | A request may be matched to zero or many donations |
+| DONATION | REQUEST_DONATION | 1 to many | A donation may be matched to zero or many requests |
+| DONATION | DONATION_DIETARY_TAG | 1 to many | A donation may have zero or many tags |
+| DIETARY_TAG | DONATION_DIETARY_TAG | 1 to many | A tag may describe zero or many donations |
+
+## Design notes
+
+- IDs are logical identifiers. Surrogate IDs for categories, food items and tags will be generated in Phase IV.
+- Contact fields are not marked unique because the source does not establish that each contact method is globally unique.
+- Request_Donation and Donation_Dietary_Tag are junction tables that resolve many-to-many relationships.
+- Oracle data types, sizes, constraint names and delete actions are deliberately deferred to Phase IV.

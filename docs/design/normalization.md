@@ -104,6 +104,8 @@ The resulting logical tables are:
 
 ### 3NF sample rows
 
+The generated numeric keys below are **illustrative logical IDs** for showing the foreign-key relationships. They will be generated during Phase IV; they are not values from the raw CSV.
+
 **DONOR**
 
 | Donor_ID | Donor_Name | Donor_Type |
@@ -111,6 +113,7 @@ The resulting logical tables are:
 | DON028 | Sofia Martins | Individual |
 | DON007 | Urban Spice Caterers | Wholesaler |
 | DON022 | Spice Route Restaurant | Supermarket |
+| DON030 | Priya Nair | Individual |
 
 **COMMUNITY_ORGANIZATION**
 
@@ -120,14 +123,30 @@ The resulting logical tables are:
 | ORG012 | Good Neighbors Pantry | Food Bank |
 | ORG014 | Community Care Network | Charity |
 
-**FOOD_ITEM and FOOD_CATEGORY**
+**ADMINISTRATOR**
 
-| Food_Item_Name | Category_Name |
+| Admin_ID | Admin_Name |
 |---|---|
-| Croissants | Bakery |
-| Bottled Water | Beverages |
-| Orange Juice | Beverages |
-| Apples | Fresh Produce |
+| ADM003 | Yasmin Ali |
+| ADM005 | Chloe Dubois |
+| ADM002 | Mark Fernandez |
+
+**FOOD_CATEGORY**
+
+| Category_ID | Category_Name |
+|---|---|
+| 1 | Bakery |
+| 2 | Beverages |
+| 3 | Fresh Produce |
+
+**FOOD_ITEM**
+
+| Food_Item_ID | Food_Item_Name | Category_ID |
+|---|---|---:|
+| 101 | Croissants | 1 |
+| 102 | Bottled Water | 2 |
+| 103 | Orange Juice | 2 |
+| 104 | Apples | 3 |
 
 **FOOD_REQUEST**
 
@@ -140,23 +159,46 @@ The resulting logical tables are:
 
 **DONATION**
 
-| Donation_ID | Donor_ID | Food_Item | Quantity | Unit |
-|---|---|---|---:|---|
-| DNT0001 | DON028 | Croissants | 30 | pcs |
-| DNT0002 | DON007 | Bottled Water | 15 | bottles |
-| DNT0003 | DON022 | Orange Juice | 50 | litres |
-| DNT0004 | DON030 | Apples | 10 | kg |
+| Donation_ID | Donor_ID | Food_Item_ID | Quantity | Unit | Availability_Status |
+|---|---|---:|---:|---|---|
+| DNT0001 | DON028 | 101 | 30 | pcs | Expired |
+| DNT0002 | DON007 | 102 | 15 | bottles | Available |
+| DNT0003 | DON022 | 103 | 50 | litres | Expired |
+| DNT0004 | DON030 | 104 | 10 | kg | Expired |
+
+**REQUEST_DONATION**
+
+| Request_ID | Donation_ID | Record_Status |
+|---|---|---|
+| REQ0001 | DNT0001 | Archived |
+| REQ0002 | DNT0002 | Active |
+| REQ0003 | DNT0003 | Archived |
+| REQ0004 | DNT0004 | Archived |
+
+The placement of `Record_Status` in this junction table is **provisional**: the source does not yet establish whether it describes the match, request, donation or another record. Confirm its business meaning before implementing this column in Phase IV.
+
+**DIETARY_TAG**
+
+| Tag_ID | Tag_Name |
+|---:|---|
+| 1 | Gluten-Free |
+| 2 | Vegetarian |
+| 3 | Vegan |
+| 4 | Contains Dairy |
+| 5 | Ready-to-Eat |
 
 **DONATION_DIETARY_TAG**
 
-| Donation_ID | Tag_Name |
-|---|---|
-| DNT0001 | Gluten-Free |
-| DNT0002 | Vegetarian |
-| DNT0002 | Vegan |
-| DNT0003 | Gluten-Free |
+| Donation_ID | Tag_ID |
+|---|---:|
+| DNT0001 | 1 |
+| DNT0002 | 2 |
+| DNT0002 | 3 |
+| DNT0003 | 1 |
+| DNT0004 | 4 |
+| DNT0004 | 5 |
 
-**What changed:** donor, organization, administrator, food-item and food-category facts are stored once and referenced by keys. The multi-valued dietary tags are represented through `DIETARY_TAG` and `DONATION_DIETARY_TAG`.
+**What changed:** donor, organization, administrator, food-item and food-category facts are stored once and referenced by keys. The multi-valued dietary tags are represented through `DIETARY_TAG` and `DONATION_DIETARY_TAG`. The examples now use the same keys and columns as the logical data dictionary and ERD.
 
 ## 6. Functional dependencies used
 

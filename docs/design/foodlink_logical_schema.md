@@ -32,7 +32,7 @@ The logical design has ten related tables:
 3. The uploaded sample currently contains 610 distinct request IDs and 610 distinct donation IDs, paired one-to-one. The junction-table design supports the broader FoodLink process even though the sample does not show multiple matches.
 4. An administrator may be unassigned while a request is awaiting review.
 5. Dietary tags are treated as properties of a donated food batch because the source stores them on each donation/request row. This should be confirmed against the final business rules.
-6. Record_Status is retained in REQUEST_DONATION as a source-row lifecycle field. Its exact operational meaning needs confirmation before Phase IV.
+6. Record_Status appears in the source row, but its owning entity is not established. Its placement in REQUEST_DONATION is provisional; confirm whether it describes a request, donation, match or another record before Phase IV.
 
 ## Normalization result
 

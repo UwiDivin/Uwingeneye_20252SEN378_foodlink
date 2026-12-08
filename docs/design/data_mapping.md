@@ -38,7 +38,7 @@ This document maps all 35 source columns to the logical 3NF design. No source fi
 | Admin_ID | ADMINISTRATOR and FOOD_REQUEST | Admin_ID | Administrator primary key, referenced by request |
 | Admin_Name | ADMINISTRATOR | Admin_Name | Administrator descriptive attribute |
 | Admin_Email | ADMINISTRATOR | Admin_Email | Administrator contact field |
-| Record_Status | REQUEST_DONATION | Record_Status | Retained as source-record/match lifecycle status; confirm its business meaning before Phase IV |
+| Record_Status | Provisional: REQUEST_DONATION | Record_Status | Source meaning is not established. Confirm whether it describes a match, request, donation or another record before fixing its target table in Phase IV |
 
 ## Generated identifiers
 
@@ -51,4 +51,4 @@ The source has names for food items, categories and dietary tags but no separate
 - Dietary_Tags: split on commas, trim each token and load into DIETARY_TAG plus DONATION_DIETARY_TAG.
 - Status and type fields: validate against the observed value lists before adding CHECK constraints.
 - Exact duplicate rows: investigate and remove under a documented Phase IV rule, not during Phase II.
-- Contact and location values: retain as synthetic examples for this exercise unless the project replaces them with verified Rwanda-specific test values.
+- Contact and location values: retain as synthetic examples for this exercise unless the project replaces them with verified Rwanda-specific test values.\n- Record_Status: do not implement its current provisional placement until its business meaning and owning entity are confirmed.

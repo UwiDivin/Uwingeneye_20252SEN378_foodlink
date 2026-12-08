@@ -72,7 +72,7 @@ Stores each food donation offered by a donor.
 | Quantity | Amount of food offered | — | Yes | No |
 | Unit | Measurement unit for quantity | — | Yes | No |
 | Expiry_Date | Date the food expires | — | Yes | No |
-| Availability_Status | Current donation availability state | — | Yes | No |
+| Availability_Status | Current donation availability state | — | Yes | No |\n| Record_Status | Lifecycle state of the donation record (Active, Archived or Deactivated) | — | Yes | No |
 
 ## 7. FOOD_REQUEST
 
@@ -101,7 +101,7 @@ Resolves the many-to-many matching of requests and donations. The supplied CSV c
 | Collection_Status | Collection progress/status | — | No | No |
 | Record_Status | Source record lifecycle state | — | Yes in source | No |
 
-The composite primary key is `(Request_ID, Donation_ID)`. The meaning of Record_Status should be confirmed before implementation.
+The composite primary key is `(Request_ID, Donation_ID)`. This table contains only matching and collection attributes.
 
 ## 9. DIETARY_TAG
 

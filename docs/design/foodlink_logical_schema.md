@@ -19,7 +19,7 @@ The logical design has ten related tables:
 - COMMUNITY_ORGANIZATION stores each recipient organization once.
 - ADMINISTRATOR stores the administrator identity once.
 - FOOD_CATEGORY and FOOD_ITEM separate category facts from food-item names.
-- DONATION stores the donor, item, quantity, unit, expiry and availability of each donation.
+- DONATION stores the donor, item, quantity, unit, expiry, availability and record lifecycle of each donation.
 - FOOD_REQUEST stores the request and its review decision.
 - REQUEST_DONATION connects approved requests with donations and stores matching/collection information.
 - DIETARY_TAG stores each tag once.
@@ -32,7 +32,7 @@ The logical design has ten related tables:
 3. The uploaded sample currently contains 610 distinct request IDs and 610 distinct donation IDs, paired one-to-one. The junction-table design supports the broader FoodLink process even though the sample does not show multiple matches.
 4. An administrator may be unassigned while a request is awaiting review.
 5. Dietary tags are treated as properties of a donated food batch because the source stores them on each donation/request row. This should be confirmed against the final business rules.
-6. Record_Status appears in the source row, but its owning entity is not established. Its placement in REQUEST_DONATION is provisional; confirm whether it describes a request, donation, match or another record before Phase IV.
+6. Record_Status is assigned to DONATION as the lifecycle state of a donation listing. In the supplied rows, Active is associated with Available or Collected donations in most cases, while Archived is associated with Expired or Unavailable donations. Deactivated is less consistent, so this remains a documented business assumption to validate with the lecturer or business rules. Availability_Status remains a separate attribute describing the food's availability.
 
 ## Normalization result
 

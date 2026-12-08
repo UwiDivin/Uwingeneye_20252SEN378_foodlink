@@ -159,7 +159,7 @@ The generated numeric keys below are **illustrative logical IDs** for showing th
 
 **DONATION**
 
-| Donation_ID | Donor_ID | Food_Item_ID | Quantity | Unit | Availability_Status |
+| Donation_ID | Donor_ID | Food_Item_ID | Quantity | Unit | Availability_Status | Record_Status |
 |---|---|---:|---:|---|---|
 | DNT0001 | DON028 | 101 | 30 | pcs | Expired |
 | DNT0002 | DON007 | 102 | 15 | bottles | Available |
@@ -175,7 +175,7 @@ The generated numeric keys below are **illustrative logical IDs** for showing th
 | REQ0003 | DNT0003 | Archived |
 | REQ0004 | DNT0004 | Archived |
 
-The placement of `Record_Status` in this junction table is **provisional**: the source does not yet establish whether it describes the match, request, donation or another record. Confirm its business meaning before implementing this column in Phase IV.
+`Record_Status` is stored in DONATION, not in this junction table. It is treated as the lifecycle state of a donation listing. This assumption is supported by the sample pattern: Active records are mostly Available or Collected, and Archived records are Expired or Unavailable. Deactivated records are mixed, so confirm this interpretation against the lecturer's business rules before Phase IV.
 
 **DIETARY_TAG**
 
@@ -206,9 +206,9 @@ The placement of `Record_Status` in this junction table is **provisional**: the 
 - `Org_ID → Org_Name, Org_Type, Org_Contact_Person, Org_Email, Org_Phone, Org_Address, Org_District`
 - `Admin_ID → Admin_Name, Admin_Email`
 - `Food_Item_Name → Category_Name` (consistent in the supplied file)
-- `Donation_ID → Donor_ID, Food_Item_Name, Quantity, Unit, Expiry_Date, Availability_Status`
+- `Donation_ID → Donor_ID, Food_Item_Name, Quantity, Unit, Expiry_Date, Availability_Status, Record_Status`
 - `Request_ID → Request_Date, Request_Status, Decision_Date, Rejection_Reason, Feedback_Message, Org_ID, Admin_ID`
-- `(Request_ID, Donation_ID) → Pickup_Date, Collection_Status, Record_Status`
+- `(Request_ID, Donation_ID) → Pickup_Date, Collection_Status`
 - `(Donation_ID, Tag_ID)` identifies one donation-tag association.
 
 These dependencies reflect the supplied file and stated FoodLink workflow. Validate them against the data before adding database constraints in Phase IV.

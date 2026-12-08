@@ -10,7 +10,7 @@ erDiagram
     COMMUNITY_ORGANIZATION ||--o{ FOOD_REQUEST : submits
     ADMINISTRATOR o|--o{ FOOD_REQUEST : reviews
     FOOD_REQUEST ||--o{ REQUEST_DONATION : matched_by
-    DONATION ||--o{ REQUEST_DONATION : allocated_to
+    DONATION ||--o{ REQUEST_DONATION : associated_with
     DONATION ||--o{ DONATION_DIETARY_TAG : has
     DIETARY_TAG ||--o{ DONATION_DIETARY_TAG : labels
 

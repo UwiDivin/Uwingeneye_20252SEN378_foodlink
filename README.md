@@ -29,7 +29,7 @@ I am developing FoodLink Rwanda to help connect food donors, such as restaurants
 - [Data mapping](docs/design/data_mapping.md)
 - [Data dictionary](docs/design/data_dictionary.md)
 - [ERD](docs/design/erd.md)
-- [ERD source file](docs/design/erd.mmd)
+- [ERD source file](docs/design/erd.mmd)\n- [ERD explanation and diagram](docs/design/erd.md)
 - [Logical schema](docs/design/foodlink_logical_schema.md)
 
 The CSV used for the project has 650 rows and 35 columns. It is sample data created for demonstrating the database work; it is not data collected from real Rwandan donations. I kept the original CSV unchanged and did the cleaning during Phase IV.
@@ -38,7 +38,7 @@ The CSV used for the project has 650 rows and 35 columns. It is sample data crea
 
 The database was implemented in Oracle 21c. This phase includes table creation, constraints, indexes, views, staging and cleaning data, loading the operational tables, and testing the database.
 
-The SQL scripts are in the `database/` folder. The screenshots folder is for evidence from SQL Developer.
+The SQL scripts are in the `database/` folder. I also added some queries in `queries/` to demonstrate the views, joins, grouping, subqueries and index execution plans. The screenshots folder contains my SQL Developer evidence.
 
 ## Tools used
 

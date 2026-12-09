@@ -164,7 +164,7 @@ The generated numeric keys below are **illustrative logical IDs** for showing th
 | REQ0003 | DNT0003 | — | — |
 | REQ0004 | DNT0004 | — | — |
 
-`Record_Status` is stored in DONATION, not in this junction table. It is treated as the lifecycle state of a donation listing. This assumption is supported by the sample pattern: Active records are mostly Available or Collected, and Archived records are Expired or Unavailable. Deactivated records are mixed, so confirm this interpretation against the lecturer's business rules before Phase IV.
+`Record_Status` is stored in DONATION, not in this junction table. In this implementation it represents the lifecycle state of the donation listing, while `Availability_Status` describes whether the food can still be collected. This is a project modelling decision; it should be explained as an assumption rather than a fact about real donation operations.
 
 **What changed:** donor, organization, administrator, food-item and food-category facts are stored once and referenced by keys. The multi-valued `Dietary_Tags` source field is excluded from the operational schema by scope decision. The examples use the same keys and columns as the revised eight-table logical data dictionary and ERD.
 

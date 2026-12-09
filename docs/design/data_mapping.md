@@ -1,6 +1,6 @@
 # FoodLink Raw-to-3NF Data Mapping
 
-This document maps all 35 source columns to the logical 3NF design. No source field is silently discarded. The mapping is based on the uploaded CSV and the design assumptions recorded in [normalization.md](normalization.md).
+This document shows where the 35 source columns go. Some fields are kept only in the raw/clean staging data because they are not part of the eight-table Oracle design. This is intentional; they are not silently loaded into columns that do not exist. The mapping follows [normalization.md](normalization.md).
 
 | Source column | 3NF table | 3NF column | Notes |
 |---|---|---|---|
@@ -15,16 +15,16 @@ This document maps all 35 source columns to the logical 3NF design. No source fi
 | Donor_Type | DONOR | Donor_Type | Donor category/type |
 | Donor_Email | DONOR | Donor_Email | Contact field; sample uses example domains |
 | Donor_Phone | DONOR | Donor_Phone | Contact field; sample uses +1-555 numbers |
-| Donor_Address | DONOR | Donor_Address | Donor address |
-| Donor_District | DONOR | Donor_District | District/location label; sample labels are not Rwandan districts |
+| Donor_Address | Excluded from operational schema | — | Kept in staging only; DONOR has no address column. |
+| Donor_District | Excluded from operational schema | — | Kept in staging only; sample district labels are not Rwandan districts. |
 | Org_ID | COMMUNITY_ORGANIZATION | Org_ID | Organization primary key |
 | Org_Name | COMMUNITY_ORGANIZATION | Org_Name | Organization descriptive attribute |
 | Org_Type | COMMUNITY_ORGANIZATION | Org_Type | Organization category |
 | Org_Contact_Person | COMMUNITY_ORGANIZATION | Contact_Person | Contact person |
-| Org_Email | COMMUNITY_ORGANIZATION | Org_Email | Contact field |
+| Org_Email | Excluded from operational schema | — | Kept in staging only; COMMUNITY_ORGANIZATION has no email column. |
 | Org_Phone | COMMUNITY_ORGANIZATION | Org_Phone | Contact field |
-| Org_Address | COMMUNITY_ORGANIZATION | Org_Address | Organization address |
-| Org_District | COMMUNITY_ORGANIZATION | Org_District | District/location label |
+| Org_Address | Excluded from operational schema | — | Kept in staging only; no organization address column exists. |
+| Org_District | Excluded from operational schema | — | Kept in staging only; no organization district column exists. |
 | Donation_ID | DONATION | Donation_ID | Donation primary key |
 | Food_Item | FOOD_ITEM | Food_Item_Name | Generate Food_Item_ID as a surrogate key in Phase IV |
 | Food_Category | FOOD_CATEGORY | Category_Name | Generate Category_ID; category name is unique in the sample |
@@ -40,7 +40,7 @@ This document maps all 35 source columns to the logical 3NF design. No source fi
 | Admin_Email | ADMINISTRATOR | Admin_Email | Administrator contact field |
 | Record_Status | DONATION | Record_Status | Treated as the lifecycle state of the donated-food record; this best fits its observed relationship with donation availability in the sample |
 
-## Request-donation row association
+## Fields kept only in staging\n\n`Donor_Address`, `Donor_District`, `Org_Email`, `Org_Address`, `Org_District` and `Dietary_Tags` remain in `FOODLINK_STAGING` and `FOODLINK_CLEAN`. They are not inserted into the eight operational tables because the current physical design has no matching columns or dietary-tag table. This is a scope limitation of the current implementation.\n\n## Request-donation row association
 
 Each source row contains both `Request_ID` and `Donation_ID`. Individually, these values identify rows in FOOD_REQUEST and DONATION; together, the pair is also represented by one `(Request_ID, Donation_ID)` row in REQUEST_DONATION. This preserves the source association without claiming that every pair was approved or actually allocated. Request status determines whether fulfilment may proceed.
 

@@ -1,76 +1,74 @@
-# FoodLink Logical ERD
+# FoodLink Rwanda — Phase IV Physical ERD
 
-The diagram below is the logical crow's-foot ERD for Phase II. GitHub renders this Mermaid diagram when viewing this Markdown file.
+This crow's-foot ERD matches the eight Oracle tables created for FoodLink. It shows the physical columns, Oracle data types and sizes, primary/foreign/unique keys, nullability, defaults, CHECK constraints and referential delete actions.
 
 ```mermaid
 erDiagram
-    DONOR ||--o{ DONATION : offers
-    FOOD_CATEGORY ||--o{ FOOD_ITEM : classifies
-    FOOD_ITEM ||--o{ DONATION : identifies
-    COMMUNITY_ORGANIZATION ||--o{ FOOD_REQUEST : submits
-    ADMINISTRATOR o|--o{ FOOD_REQUEST : reviews
-    FOOD_REQUEST ||--o{ REQUEST_DONATION : matched_by
-    DONATION ||--o{ REQUEST_DONATION : associated_with
+    DONOR ||--o{ DONATION : "offers; delete NO ACTION"
+    FOOD_CATEGORY ||--o{ FOOD_ITEM : "classifies; delete NO ACTION"
+    FOOD_ITEM ||--o{ DONATION : "identifies; delete NO ACTION"
+    COMMUNITY_ORGANIZATION ||--o{ FOOD_REQUEST : "submits; delete NO ACTION"
+    ADMINISTRATOR o|--o{ FOOD_REQUEST : "reviews; delete SET NULL"
+    FOOD_REQUEST ||--o{ REQUEST_DONATION : "matched_by; delete CASCADE"
+    DONATION ||--o{ REQUEST_DONATION : "associated_with; delete NO ACTION"
 
     DONOR {
-        string Donor_ID PK
-        string Donor_Name
-        string Donor_Type
-        string Donor_Email
-        string Donor_Phone
-        string Donor_Address
-        string Donor_District
+        varchar2(10) Donor_ID PK "NOT NULL"
+        varchar2(100) Donor_Name "NOT NULL"
+        varchar2(30) Donor_Type "NULL; CK ck_donor_type"
+        varchar2(100) Donor_Email "NULL"
+        varchar2(25) Donor_Phone "NULL"
     }
     COMMUNITY_ORGANIZATION {
-        string Org_ID PK
-        string Org_Name
-        string Org_Type
-        string Contact_Person
-        string Org_Email
-        string Org_Phone
-        string Org_Address
-        string Org_District
+        varchar2(10) Org_ID PK "NOT NULL"
+        varchar2(100) Org_Name "NOT NULL"
+        varchar2(40) Org_Type "NULL"
+        varchar2(100) Contact_Person "NULL"
+        varchar2(25) Org_Phone "NULL"
     }
     ADMINISTRATOR {
-        string Admin_ID PK
-        string Admin_Name
-        string Admin_Email
+        varchar2(10) Admin_ID PK "NOT NULL"
+        varchar2(100) Admin_Name "NOT NULL"
+        varchar2(100) Admin_Email UK "NULL; uq_admin_email"
     }
     FOOD_CATEGORY {
-        int Category_ID PK
-        string Category_Name UK
+        number Category_ID PK "IDENTITY; NOT NULL"
+        varchar2(50) Category_Name UK "NOT NULL; uq_category_name"
     }
     FOOD_ITEM {
-        int Food_Item_ID PK
-        string Food_Item_Name UK
-        int Category_ID FK
+        number Food_Item_ID PK "IDENTITY; NOT NULL"
+        varchar2(100) Food_Item_Name UK "NOT NULL; uq_food_item"
+        number Category_ID FK "NOT NULL; fk_item_category"
     }
     DONATION {
-        string Donation_ID PK
-        string Donor_ID FK
-        int Food_Item_ID FK
-        decimal Quantity
-        string Unit
-        date Expiry_Date
-        string Availability_Status
-        string Record_Status
+        varchar2(10) Donation_ID PK "NOT NULL"
+        varchar2(10) Donor_ID FK "NOT NULL; fk_donation_donor"
+        number Food_Item_ID FK "NOT NULL; fk_donation_item"
+        number(10,2) Quantity "NOT NULL; CK > 0"
+        varchar2(20) Unit "NULL; DEFAULT kg; CK ck_donation_unit"
+        date Expiry_Date "NULL"
+        varchar2(20) Availability_Status "NULL; DEFAULT Available; CK ck_availability"
+        varchar2(20) Record_Status "NULL; DEFAULT Active; CK ck_record_status"
     }
     FOOD_REQUEST {
-        string Request_ID PK
-        string Org_ID FK
-        string Admin_ID FK
-        date Request_Date
-        string Request_Status
-        date Decision_Date
-        string Rejection_Reason
-        string Feedback_Message
+        varchar2(10) Request_ID PK "NOT NULL"
+        varchar2(10) Org_ID FK "NOT NULL; fk_request_org"
+        varchar2(10) Admin_ID FK "NULL; fk_request_admin; ON DELETE SET NULL"
+        date Request_Date "NOT NULL"
+        varchar2(20) Request_Status "NULL; DEFAULT Pending; CK ck_request_status"
+        date Decision_Date "NULL"
+        varchar2(300) Rejection_Reason "NULL"
+        varchar2(500) Feedback_Message "NULL"
     }
     REQUEST_DONATION {
-        string Request_ID PK, FK
-        string Donation_ID PK, FK
-        date Pickup_Date
-        string Collection_Status
+        varchar2(10) Request_ID PK, FK "NOT NULL; fk_rd_request; ON DELETE CASCADE"
+        varchar2(10) Donation_ID PK, FK "NOT NULL; fk_rd_donation; NO ACTION"
+        date Pickup_Date "NULL"
+        varchar2(20) Collection_Status "NULL; DEFAULT Not Collected; CK ck_collection_status"
     }
 ```
 
-For the full column meanings, keys, required/optional rules and cardinalities, see [data_dictionary.md](data_dictionary.md). The editable Mermaid source is [erd.mmd](erd.mmd). The revised design contains eight tables; dietary tags are excluded from the current project scope.
+- `REQUEST_DONATION` is the junction table. Its composite primary key is `(Request_ID, Donation_ID)`.
+- Delete actions: `FOOD_REQUEST → REQUEST_DONATION` is CASCADE; `ADMINISTRATOR → FOOD_REQUEST` is SET NULL; all other foreign keys use the default NO ACTION.
+- Columns with DEFAULT values remain nullable unless separately declared NOT NULL.
+- For complete column purposes and constraint definitions, see [data_dictionary.md](data_dictionary.md). Editable Mermaid source: [erd.mmd](erd.mmd).

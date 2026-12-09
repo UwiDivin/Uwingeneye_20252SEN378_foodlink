@@ -1,55 +1,57 @@
-# FoodLink Rwanda – Food Waste Reduction and Redistribution Management System
+# FoodLink Rwanda
 
+**Project:** Food Waste Reduction and Redistribution Management System  
 **Student:** Uwingeneye Divin  
 **Student ID:** 20252SEN378  
 **Course:** INSY 8311 – Database Development with PL/SQL  
 **Academic year:** 2026–2027
 
-## Project purpose
+## About the project
 
-FoodLink Rwanda is designed to connect food donors such as restaurants, bakeries, shops and markets with community organizations that need surplus food. The system supports donor registration, donation records, food requests, request decisions, matching and collection tracking.
+I am developing FoodLink Rwanda to help connect food donors, such as restaurants, bakeries and shops, with community organizations that need food. The system keeps records of donors, available food, requests and food collections.
 
-## Phase II – Data Sourcing, Normalization and Logical Design
+## How the system works
 
-- [Dataset card and quality assessment](data/dataset_card.md)
-- [Normalization report (UNF → 1NF → 2NF → 3NF)](docs/design/normalization.md)
-- [Raw-to-3NF field mapping](docs/design/data_mapping.md)
-- [Logical data dictionary](docs/design/data_dictionary.md)
-- [Logical ERD (rendered in GitHub)](docs/design/erd.md)
-- [Editable ERD source (Mermaid)](docs/design/erd.mmd)
-- [Logical schema overview](docs/design/foodlink_logical_schema.md)
-
-**Raw dataset location:** `data/raw/foodlink_food_donation_data.csv`. The source CSV has 650 rows and 35 columns. It is synthetic demonstration data, not verified real Rwandan transactions. The dataset card records its quality issues. Phase II does not clean or delete the 40 duplicate rows; cleaning is reserved for Phase IV.
-
-The raw CSV is already stored at `data/raw/foodlink_food_donation_data.csv`. It remains unchanged for the Phase II assessment.
-
-## Business process
-
-1. Food donors register surplus food.
-2. Community organizations submit requests.
-3. An administrator reviews each request and records its decision.
-4. Approved requests are matched with available donations.
-5. Collection is scheduled and tracked.
+1. A donor records food that is available for donation.
+2. A community organization sends a food request.
+3. An administrator checks the request and records the decision.
+4. Available donations can be linked to approved requests.
+5. The collection details are recorded.
 
 [View the business process diagram](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&edit=_blank&layers=1&nav=1&dark=auto#G1P3N2LNxpyAOMClsMVGoV8N-mAbsGC6k3)
 
-## Planned implementation
+## Project work
 
-The logical design will be implemented in the existing Oracle 21c PDB during Phase IV. Phase V and VI will add PL/SQL procedures, functions, packages, cursors, triggers and auditing. The planned innovation layer is a Python Streamlit interface.
+### Phase II – Data and database design
 
-## Technology
+- [Dataset information](data/dataset_card.md)
+- [Normalization report](docs/design/normalization.md)
+- [Data mapping](docs/design/data_mapping.md)
+- [Data dictionary](docs/design/data_dictionary.md)
+- [ERD](docs/design/erd.md)
+- [ERD source file](docs/design/erd.mmd)
+- [Logical schema](docs/design/foodlink_logical_schema.md)
 
-- Oracle Database 21c and PL/SQL
-- SQL Developer / SQL*Plus
-- Python and Streamlit
+The CSV used for the project has 650 rows and 35 columns. It is sample data created for demonstrating the database work; it is not data collected from real Rwandan donations. I kept the original CSV unchanged and did the cleaning during Phase IV.
+
+### Phase IV – Oracle database
+
+The database was implemented in Oracle 21c. This phase includes table creation, constraints, indexes, views, staging and cleaning data, loading the operational tables, and testing the database.
+
+The SQL scripts are in the `database/` folder. The screenshots folder is for evidence from SQL Developer.
+
+## Tools used
+
+- Oracle Database 21c
+- SQL Developer and SQL*Plus
+- SQL and PL/SQL
+- Python
 - Git and GitHub
 
-## Data limitations
+## Note about the data
 
-The current CSV is synthetic. It contains fictional-looking contact details, +1 phone numbers and district names that are not Rwanda's districts. It is suitable for demonstrating database design and loading workflows only. It must not be presented as field-collected Rwandan data.
+The CSV is only for testing and demonstrating the project. Its contact details and some location values are fictional or do not represent verified Rwandan records, so I will not present it as real collected data.
 
-## Related dataset reference
+## Related reference
 
-Food donation dataset reference repository: https://github.com/anuradha-menon/Food_Donation_App
-
-This repository is listed as a related reference only; it is not the source of the current FoodLink CSV.
+I also looked at this food donation project for reference: https://github.com/anuradha-menon/Food_Donation_App. It is not the source of my CSV.

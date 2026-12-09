@@ -1,6 +1,8 @@
-Phase IV test scripts
+# Database tests
 
-09_cascade_tests.sql tests ON DELETE CASCADE, ON DELETE SET NULL and NO ACTION.
-10_validation.sql checks the PDB, row counts, referential integrity, constraint status, joins, grouping and subqueries.
+I used these scripts to test the database and check that the data was loaded correctly.
 
-08_constraint_tests.sql was intentionally skipped and is not included.
+- `09_cascade_tests.sql` – tests CASCADE, SET NULL and NO ACTION.
+- `10_validation.sql` – checks the PDB, table row counts, foreign-key relationships, constraints, joins, grouping and subqueries.
+
+I did not run the separate `08_constraint_tests.sql` script.

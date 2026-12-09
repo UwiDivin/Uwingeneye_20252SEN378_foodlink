@@ -1,3 +1,3 @@
-Phase IV query evidence
+# Queries
 
-Final validation queries are included in database/tests/10_validation.sql. Add any separate view demonstrations or execution-plan queries here when their original scripts are recovered.
+This folder is for the SQL queries I use to check and demonstrate the FoodLink database. The final validation queries are currently in `database/tests/10_validation.sql`.

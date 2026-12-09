@@ -1,3 +1,5 @@
-Phase IV screenshots
+# Screenshots
 
-Place the ten SQL Developer screenshots here, named 01_pdb_connection.png through 10_validation_results.png. The screenshot image files have not yet been uploaded to this repository.
+I will keep my SQL Developer screenshots for the database assignment in this folder.
+
+The files are named from `01_pdb_connection.png` to `10_validation_results.png` so they follow the order of the work.

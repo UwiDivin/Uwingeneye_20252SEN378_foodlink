@@ -1,6 +1,6 @@
 # FoodLink Rwanda — Phase IV Physical ERD
 
-This crow's-foot ERD matches the eight Oracle tables created for FoodLink. It shows the physical columns, Oracle data types and sizes, primary/foreign/unique keys, nullability, defaults, CHECK constraints and referential delete actions.
+This crow's-foot ERD matches the eight Oracle tables created for FoodLink. It shows the columns, Oracle data types and sizes, primary/foreign/unique keys, nullability, defaults, CHECK constraints and delete actions. The Mermaid diagram is also kept in `erd.mmd` so I can edit it later.
 
 ```mermaid
 erDiagram

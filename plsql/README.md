@@ -118,16 +118,16 @@ I will create and run the files in this order:
 1. `procedures/01_pr_register_donation.sql`
 2. `procedures/02_pr_review_request.sql`
 3. `procedures/03_pr_assign_donation.sql`
-4. `functions/04_fn_available_quantity.sql`
-5. `functions/05_fn_request_total.sql`
-6. `functions/06_fn_request_status.sql`
+4. `functions/01_fn_available_quantity.sql`
+5. `functions/02_fn_request_total.sql`
+6. `functions/03_fn_request_status.sql`
 7. `packages/07_pkg_foodlink_utils_spec.sql`
 8. `packages/08_pkg_foodlink_utils_body.sql`
 9. `procedures/09_bulk_donation_cursor.sql`
 10. `analytics/10_donation_ranking.sql`
 11. `analytics/11_request_timing_lag.sql`
 12. `analytics/12_running_allocated_quantity.sql`
-13. `tests/` – test scripts and results.
-14. `screenshots/` – screenshots of the work and test results.
+13. `tests/` – test scripts, transaction checks and compilation checks.
+14. `screenshots/` – screenshots showing successful creation or execution.
 
 Every SQL script will have a comment at the top with my name, student ID, group and project title.

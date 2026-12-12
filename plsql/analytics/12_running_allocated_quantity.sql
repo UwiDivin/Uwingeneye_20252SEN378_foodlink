@@ -1,0 +1,35 @@
+-- Student: Uwingeneye Divin
+-- Student ID: 20252SEN378
+-- Group: I
+-- Project: FoodLink Rwanda – Food Waste Reduction and Redistribution Management System
+-- File: 12_running_allocated_quantity.sql
+-- Business question: How much food has been allocated to each organization over time?
+
+WITH REQUEST_TOTALS AS (
+    SELECT
+        R.REQUEST_ID,
+        R.ORG_ID,
+        R.REQUEST_DATE,
+        NVL(SUM(D.QUANTITY), 0) AS REQUEST_QUANTITY
+    FROM FOOD_REQUEST R
+    LEFT JOIN REQUEST_DONATION RD
+      ON RD.REQUEST_ID = R.REQUEST_ID
+    LEFT JOIN DONATION D
+      ON D.DONATION_ID = RD.DONATION_ID
+    GROUP BY R.REQUEST_ID, R.ORG_ID, R.REQUEST_DATE
+)
+SELECT
+    RT.ORG_ID,
+    O.ORG_NAME,
+    RT.REQUEST_ID,
+    RT.REQUEST_DATE,
+    RT.REQUEST_QUANTITY,
+    SUM(RT.REQUEST_QUANTITY) OVER (
+        PARTITION BY RT.ORG_ID
+        ORDER BY RT.REQUEST_DATE, RT.REQUEST_ID
+        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+    ) AS RUNNING_ALLOCATED_QUANTITY
+FROM REQUEST_TOTALS RT
+JOIN COMMUNITY_ORGANIZATION O
+  ON O.ORG_ID = RT.ORG_ID
+ORDER BY RT.ORG_ID, RT.REQUEST_DATE, RT.REQUEST_ID;

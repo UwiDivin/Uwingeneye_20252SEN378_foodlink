@@ -8,37 +8,40 @@
 
 ## About the project
 
-I am developing FoodLink Rwanda to help connect food donors, such as restaurants, bakeries and shops, with community organizations that need food. The system keeps records of donors, available food, requests and food collections.
+FoodLink Rwanda is a database system designed to connect food donors, such as restaurants, bakeries and shops, with community organizations that need food. It records donors, food donations, community requests, request decisions and food collections.
 
 ## How the system works
 
-1. A donor records food that is available for donation.
-2. A community organization sends a food request.
-3. An administrator checks the request and records the decision.
-4. Available donations can be linked to approved requests.
-5. The collection details are recorded.
+1. A donor's available food donation is recorded.
+2. A community organization submits a food request.
+3. An administrator reviews the request and records the decision.
+4. Donations can be associated with requests.
+5. Collection details and statuses are recorded.
 
 [View the business process diagram](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&edit=_blank&layers=1&nav=1&dark=auto#G1P3N2LNxpyAOMClsMVGoV8N-mAbsGC6k3)
 
-## Project work
-
-### Phase II – Data and database design
+## Project documentation
 
 - [Dataset information](data/dataset_card.md)
 - [Normalization report](docs/design/normalization.md)
 - [Data mapping](docs/design/data_mapping.md)
 - [Data dictionary](docs/design/data_dictionary.md)
-- [ERD](docs/design/erd.md)
-- [ERD source file](docs/design/erd.mmd)\n- [ERD explanation and diagram](docs/design/erd.md)
+- [Entity Relationship Diagram (PNG)](docs/design/foodlink_erd_bw.png)
 - [Logical schema](docs/design/foodlink_logical_schema.md)
 
-The CSV used for the project has 650 rows and 35 columns. It is sample data created for demonstrating the database work; it is not data collected from real Rwandan donations. I kept the original CSV unchanged and did the cleaning during Phase IV.
+The project dataset contains 650 sample rows and 35 columns. It is synthetic demonstration data, not data collected from real Rwandan donations. The original CSV is kept unchanged, and data cleaning is handled in the database workflow.
 
-### Phase IV – Oracle database
+## Oracle database implementation
 
-The database was implemented in Oracle 21c. This phase includes table creation, constraints, indexes, views, staging and cleaning data, loading the operational tables, and testing the database.
+The database was implemented using Oracle Database 21c. The work includes:
 
-The SQL scripts are in the `database/` folder. I also added some queries in `queries/` to demonstrate the views, joins, grouping, subqueries and index execution plans. The screenshots folder contains my SQL Developer evidence.
+- Creating the operational tables and constraints
+- Creating indexes and views
+- Loading raw data into staging
+- Cleaning and transferring data into operational tables
+- Testing referential actions and validating the loaded data
+
+SQL scripts are organized under the `database/` folder. Demonstration queries are in [queries](queries/), and SQL Developer evidence is in [screenshots](screenshots/).
 
 ## Tools used
 
@@ -48,10 +51,6 @@ The SQL scripts are in the `database/` folder. I also added some queries in `que
 - Python
 - Git and GitHub
 
-## Note about the data
+## Reference
 
-The CSV is only for testing and demonstrating the project. Its contact details and some location values are fictional or do not represent verified Rwandan records, so I will not present it as real collected data.
-
-## Related reference
-
-I also looked at this food donation project for reference: https://github.com/anuradha-menon/Food_Donation_App. It is not the source of my CSV.
+This project was also consulted for general reference: [Food Donation App](https://github.com/anuradha-menon/Food_Donation_App). It is not the source of the project's dataset.

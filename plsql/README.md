@@ -1,113 +1,119 @@
-# FoodLink Rwanda — Phase V: PL/SQL Development
+# FoodLink Rwanda – Phase V: PL/SQL Development
 
 **Student:** Uwingeneye Divin  
 **Student ID:** 20252SEN378  
 **Group:** I  
 **Project:** FoodLink Rwanda – Food Waste Reduction and Redistribution Management System
 
-## 1. Scope
+## 1. What I will do
 
-This phase implements the database logic required to manage food donations and community food requests. The implementation is limited to:
+In this phase, I will use PL/SQL to handle some of the main activities in FoodLink Rwanda.
 
-- Exactly **3 stored procedures**
-- Exactly **3 stored functions**
-- Exactly **3 analytical queries using window functions**
-- **1 PL/SQL package**, including a private helper subprogram
-- **1 explicit-cursor bulk-processing demonstration**
-- Exception handling and transaction tests
+I will create:
+- 3 stored procedures
+- 3 stored functions
+- 1 package with a private helper subprogram
+- 1 explicit cursor that uses bulk processing
+- 3 queries using window functions
+- Tests for errors and transactions
 
-All code uses the existing FoodLink tables. No new business tables or invented columns are required.
+I will use the tables that are already in my FoodLink database.
 
 ## 2. Stored procedures
 
-| Procedure | Business problem solved | Why it belongs in the database |
+| Procedure | What it will do | Why I will use PL/SQL |
 |---|---|---|
-| `PR_REGISTER_DONATION` | Registers a donor's food donation with its item, quantity, unit and expiry date. | It validates and inserts related data close to the tables, protecting the database from invalid donation records regardless of which application submits them. |
-| `PR_REVIEW_REQUEST` | Allows an administrator to approve or reject a community food request and record feedback and the decision date. | Request status and decision fields must be updated consistently in one database operation. |
-| `PR_ASSIGN_DONATION` | Links an existing donation to an approved food request in `REQUEST_DONATION`. | It checks the request and donation before creating the relationship, helping prevent invalid allocations. |
+| `PR_REGISTER_DONATION` | Add a food donation from a donor, including the food item, quantity, unit and expiry date. | It will check the information before saving the donation. |
+| `PR_REVIEW_REQUEST` | Allow an administrator to approve or reject a food request and add feedback. | It will update the request details in one place. |
+| `PR_ASSIGN_DONATION` | Connect an available donation to an approved food request. | It will check the request and donation before linking them. |
 
-The procedures will demonstrate IN, OUT and IN OUT parameters. Procedures will not commit automatically; the caller controls COMMIT or ROLLBACK so multiple operations can be treated as one transaction.
+I will use IN, OUT and IN OUT parameters in the procedures. I will let the person running the procedure decide when to COMMIT or ROLLBACK.
 
 ## 3. Stored functions
 
-| Function | Purpose | Business value |
+| Function | What it will return | Why it is useful |
 |---|---|---|
-| `FN_AVAILABLE_QUANTITY` | Returns the total quantity of active, available, non-expired donations for a food item. | Shows how much usable food is available. |
-| `FN_REQUEST_TOTAL` | Returns the total quantity of donations linked to a request. | Helps an organization or administrator understand the quantity allocated to a request. |
-| `FN_REQUEST_STATUS` | Returns the current status of a request using its request ID. | Allows request status to be checked consistently from SQL or PL/SQL. |
+| `FN_AVAILABLE_QUANTITY` | The total quantity of available, active and not-expired donations for a food item. | It shows how much food is available. |
+| `FN_REQUEST_TOTAL` | The total quantity of donations linked to a request. | It shows how much food has been assigned to that request. |
+| `FN_REQUEST_STATUS` | The current status of a food request. | It makes it easy to check whether a request is pending, approved or rejected. |
 
-Functions will return values rather than change table data. Missing or invalid identifiers will be handled with clear, documented exceptions or safe results as appropriate.
+The functions will return information. They will not change the data in the tables.
 
 ## 4. Package
 
-One package, `PKG_FOODLINK_UTILS`, will group shared validation logic used by the PL/SQL implementation. Its package body will contain at least one private helper subprogram that is not exposed in the package specification. The package will not introduce additional business procedures or functions beyond the three procedures and three functions listed above.
+I will create one package called `PKG_FOODLINK_UTILS`. It will keep shared helper code in one place. The package body will also have a private helper subprogram, which means it can be used inside the package but not called directly from outside.
 
 ## 5. Explicit cursor and bulk processing
 
-One explicit cursor will select eligible donation records for a batch operation. The demonstration will fetch rows with `BULK COLLECT` and apply the required batch DML with `FORALL` where appropriate. A PL/SQL record and collection will hold the fetched rows. The script will report the number of affected rows using an implicit cursor attribute such as `SQL%ROWCOUNT`.
+I will use one explicit cursor to get a group of donation records. I will use `BULK COLLECT` to fetch the records together and `FORALL` to process them in a batch where suitable.
 
-The cursor will use the actual FoodLink table columns and a clearly stated business condition. It will not create extra stored procedures or functions.
+I will also use a PL/SQL record and collection to hold the records. I will show how many rows were affected using an implicit cursor attribute such as `SQL%ROWCOUNT`.
 
-## 6. Window-function analyses
+## 6. Window-function queries
 
-Exactly three analytical queries will answer these business questions:
+I will write exactly three queries:
 
-1. **Donation ranking:** Use `RANK()` to rank donations by quantity for each donor, helping identify the donor's largest contributions.
-2. **Request timing:** Use `LAG()` to compare each community organization's request date with its previous request date, helping identify changes in request frequency.
-3. **Running allocated quantity:** Use `SUM() OVER` to show the cumulative quantity allocated to each organization's requests over time. Quantities will first be aggregated per request to avoid double-counting when a request has multiple donation links.
+1. **Donation ranking:** Use `RANK()` to rank donations by quantity for each donor. This will show each donor's larger donations.
+2. **Request dates:** Use `LAG()` to compare an organization's request date with its previous request date. This will help show how often the organization makes requests.
+3. **Running total:** Use `SUM() OVER` to show the running total of food quantities assigned to an organization's requests over time. I will first calculate the total for each request to avoid counting the same request more than once.
 
-Each query will include a short explanation of what its output tells the FoodLink team.
+I will explain what each query shows and how it can help FoodLink.
 
-## 7. Data types, changing values and hardcoding
+## 7. Data types and values
 
-- Parameters and local variables will use table-column anchored types such as `DONATION.DONATION_ID%TYPE` and `FOOD_REQUEST.REQUEST_STATUS%TYPE` where suitable. Row variables may use `%ROWTYPE`.
-- This reduces dependence on manually repeating column datatypes and sizes. If a referenced column changes, anchored declarations follow its datatype.
-- IDs, quantities, statuses, feedback, dates and other changing business values will be passed as parameters or read from tables, not embedded as fixed sample values in the stored logic.
-- Status values will be checked against the constraints already defined on the tables.
+I will use `%TYPE` when declaring variables that use the same datatype as a table column. For example, `DONATION.DONATION_ID%TYPE`. I can also use `%ROWTYPE` when I need to store a full row.
 
-## 8. Exception handling
+This will help keep my code correct if a column's datatype or size changes. I will pass changing values, such as IDs, quantities and dates, as parameters instead of fixing them inside the code.
 
-Each stored subprogram will handle expected errors and provide understandable messages. Relevant cases include:
+## 8. Handling errors
 
-- `NO_DATA_FOUND`: a requested donor, item, request or donation does not exist.
-- `TOO_MANY_ROWS`: a lookup expected to return one row returns more than one.
-- `DUP_VAL_ON_INDEX`: a duplicate primary or unique key is supplied.
-- `INVALID_NUMBER` and `VALUE_ERROR`: invalid conversions or values.
-- `ZERO_DIVIDE`: only if a calculation involves division.
-- `OTHERS`: unexpected errors; the original error will be preserved or reported rather than silently ignored.
+I will handle errors and show messages that are easy to understand. Some errors I may need to handle are:
 
-Oracle constraint errors, including foreign-key and check-constraint violations, will be caught where useful and translated into clear messages. Errors will not be hidden by returning a misleading success result.
+- `NO_DATA_FOUND`: the record does not exist.
+- `DUP_VAL_ON_INDEX`: an ID or other unique value already exists.
+- `VALUE_ERROR` or `INVALID_NUMBER`: a value is not in the expected format.
+- `OTHERS`: any other error that was not handled separately.
 
-## 9. Transaction control
+I will also handle database constraint errors where needed. I will not hide errors or show a success message when an operation has failed.
 
-The procedures will leave transaction control to the caller. Test scripts will demonstrate:
+## 9. Transactions
 
-- A successful operation followed by COMMIT.
-- A controlled operation followed by ROLLBACK.
-- A SAVEPOINT followed by a partial rollback where appropriate.
-- A failed operation, followed by a check that the affected data remains unchanged.
+I will test COMMIT, ROLLBACK and SAVEPOINT.
 
-The tests will query the relevant tables before and after rollback to prove the result. A procedure will not commit work that the caller may need to roll back.
+I will first check the data, run an operation, and then check the data again after COMMIT or ROLLBACK. This will help me prove that a rollback returns the data to its previous state.
+
+The procedures will not COMMIT by themselves. This gives the person running them control over the transaction.
 
 ## 10. Testing and compilation
 
-Testing will cover normal inputs, boundary or edge cases, and invalid inputs. Each test will state the expected result and compare it with the actual result. Tests will include valid donation registration, request approval/rejection, donation assignment, missing IDs, duplicate IDs, invalid quantities, and transaction rollback.
+I will test:
+- Correct information.
+- Missing or invalid IDs.
+- Duplicate IDs.
+- Invalid quantities.
+- Approving and rejecting requests.
+- Assigning donations.
+- COMMIT and ROLLBACK.
 
-Compilation will be verified using Oracle's `USER_ERRORS` view and object status in `USER_OBJECTS`. The scripts will be run in the FoodLink PDB, and evidence screenshots will show the PDB name and successful results.
+For each test, I will write what I expect to happen and check it against the actual result.
 
-## 11. Naming conventions
+I will also check that my PL/SQL objects compile without errors using Oracle's `USER_ERRORS` and `USER_OBJECTS` views. I will take screenshots showing the FoodLink PDB and the results.
 
-- Procedures: `PR_` prefix, e.g. `PR_REGISTER_DONATION`.
-- Functions: `FN_` prefix, e.g. `FN_REQUEST_TOTAL`.
-- Package: `PKG_` prefix, e.g. `PKG_FOODLINK_UTILS`.
-- Parameters: `P_` prefix; use `IN`, `OUT` or `IN OUT` explicitly.
-- Local variables: `V_` prefix.
-- Cursors: `C_` prefix.
-- Exceptions: descriptive names, using user-defined exceptions where they improve clarity.
+## 11. Naming rules
 
-These conventions make each object's purpose and the role of its identifiers easier to recognize.
+I will use simple and clear names:
+- Procedures start with `PR_`.
+- Functions start with `FN_`.
+- Packages start with `PKG_`.
+- Parameters start with `P_`.
+- Local variables start with `V_`.
+- Cursors start with `C_`.
 
-## 12. Planned file and execution order
+This will make it easier to understand what each name is used for.
+
+## 12. File order
+
+I will create and run the files in this order:
 
 1. `procedures/01_pr_register_donation.sql`
 2. `procedures/02_pr_review_request.sql`
@@ -121,7 +127,7 @@ These conventions make each object's purpose and the role of its identifiers eas
 10. `analytics/10_donation_ranking.sql`
 11. `analytics/11_request_timing_lag.sql`
 12. `analytics/12_running_allocated_quantity.sql`
-13. `tests/` — normal, edge, invalid-input and transaction tests, with expected and actual results.
-14. `screenshots/` — evidence of compilation and test execution.
+13. `tests/` – test scripts and results.
+14. `screenshots/` – screenshots of the work and test results.
 
-Every SQL script will begin with a comment header containing the student name, student ID, group and project title.
+Every SQL script will have a comment at the top with my name, student ID, group and project title.

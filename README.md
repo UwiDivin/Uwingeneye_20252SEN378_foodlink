@@ -52,7 +52,7 @@ Phase VI adds database rules and controls to help protect the FoodLink data. The
 - An audit procedure and audit log for recording allowed and denied DML attempts.
 - A database role for controlling access.
 
-The related PL/SQL scripts are in [plsql/triggers](plsql/triggers/), the security role script is in [database/ddl](database/ddl/), and the holiday query is in [queries](queries/).
+The related PL/SQL scripts are documented in [the trigger run-order guide](plsql/triggers/README.md). The COMMUNITY_ORGANIZATION trigger is stored as [05_trg_comm_org_rules.sql](plsql/triggers/05_trg_comm_org_rules.sql) (the filename uses the shorter `comm_org` form). The security role script is in [database/ddl](database/ddl/), and the holiday and audit queries are in [queries](queries/).
 
 The [Phase VI report](docs/phase6_report.md) explains the implementation, testing completed, and work that remains. SQL Trace/TKPROF output and the SQL injection test have not been completed, so no performance measurements or test results are claimed for them. The trace scripts are available in [trace](trace/).
 

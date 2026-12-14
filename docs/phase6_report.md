@@ -1,4 +1,4 @@
-# FoodLink Rwanda – Phase VI Report (Draft)
+# FoodLink Rwanda – Phase VI Report
 
 **Student:** Uwingeneye Divin  
 **Student ID:** 20252SEN378  
@@ -7,54 +7,60 @@
 
 ## 1. Holiday rule
 
-The HOLIDAYS table stores public holidays in advance. The upcoming month is the next calendar month, starting with ADD_MONTHS(TRUNC(SYSDATE, 'MM'), 1) and ending before ADD_MONTHS(TRUNC(SYSDATE, 'MM'), 2). This includes the correct month even when the year changes.
+I created the HOLIDAYS table to store public holiday dates. The upcoming-month query uses the first day of the next month as its starting point and the first day of the month after that as its ending point. This approach also works when the calendar changes from December to January.
 
-FN_IS_RESTRICTED_DAY checks the date being tested. It returns Y when the date is Monday to Friday or when the date exists in HOLIDAYS. It returns N for a weekend that is not a public holiday. The trigger uses today's date, while the separate query lists the upcoming month's holidays.
+The FN_IS_RESTRICTED_DAY function checks a supplied date. It returns Y when the date is Monday to Friday or when it is listed in HOLIDAYS. It returns N when the date is a weekend and is not a registered public holiday. The triggers use the current database date to decide whether DML is allowed.
 
-## 2. Why a compound trigger is used
+## 2. Why I used a compound trigger
 
-The DONATION table uses a compound trigger. It shares the operation name between the BEFORE STATEMENT and AFTER STATEMENT sections. It checks the rule before the statement runs and records a successful attempt after the statement completes.
+I used a compound trigger on DONATION. Its BEFORE STATEMENT section checks the date rule before the DML statement runs. Its AFTER STATEMENT section records that the statement completed. The operation name is stored in a shared variable, so both sections can use it.
 
-Using only separate simple triggers would require repeated code and separate handling for the start and end of the statement. That makes it easier for the audit logic to become inconsistent.
+This keeps the check and audit handling for DONATION together. Using separate simple triggers for the same purpose would require more repeated code and separate handling for the beginning and end of the statement.
 
-## 3. Auditing denied actions
+## 3. How denied actions remain in the audit log
 
-PR_LOG_DML_ATTEMPT uses PRAGMA AUTONOMOUS_TRANSACTION. It inserts and commits the audit record independently from the main transaction. Therefore, when a trigger blocks an action and Oracle rolls back that DML statement, the DENIED audit record remains saved.
+PR_LOG_DML_ATTEMPT uses an autonomous transaction. It inserts and commits the audit record separately from the main DML transaction. This means a DENIED record can remain in AUDIT_LOG even when the trigger raises an error and the attempted DML statement is rolled back.
 
-The audit log stores the database user, timestamp, table, operation, result and details.
+The audit table records the database user, date and time, table name, operation, result and details. I tested the DML rules and checked that denied DONOR attempts appeared in the audit log.
 
-## 4. Performance: SQL Trace and TKPROF
+## 4. Performance testing with SQL Trace and TKPROF
 
-Two transactions are traced: donation registration and food-request review. The trace files must be formatted with TKPROF and compared using parse, execute and fetch counts, CPU time, elapsed time and disk reads.
+The repository contains two prepared trace scripts:
+- `trace/01_trace_donation_registration.sql` traces donation registration.
+- `trace/02_trace_request_review.sql` traces food-request review.
 
-**Results to complete after running TKPROF:**
-- Donation registration: [add parse, execute, fetch and timing values].
-- Request review: [add parse, execute, fetch and timing values].
-- Comparison and possible improvements: [complete from the actual TKPROF output].
+I also confirmed the Oracle trace directory and located TKPROF on my computer. However, I have not generated and formatted the two trace files yet. Therefore, I have not included performance figures or claimed that one transaction is faster than the other.
+
+The final comparison still needs the actual TKPROF output. I will compare parse, execute and fetch counts, CPU time, elapsed time and disk reads, then explain any differences using those results.
 
 ## 5. Access control
 
-FOODLINK_APP_ROLE follows least privilege. It receives EXECUTE permission on the approved FoodLink procedures and functions. The role is not given direct INSERT, UPDATE or DELETE privileges on operational tables. The role must be granted to the intended application account by the database administrator.
+I created the FOODLINK_APP_ROLE role and tested the security setup successfully. The role receives EXECUTE privileges on the approved FoodLink procedures and functions. It is not granted direct INSERT, UPDATE or DELETE privileges on the operational tables. This follows the least-privilege approach by allowing application actions through approved program units instead of unrestricted table access.
 
-## 6. SQL injection
+The role must be granted to the intended application account separately by a database administrator.
 
-The existing FoodLink procedures use static SQL and PL/SQL parameters. User input is passed as values rather than joined into SQL command text. The SQL injection test passes a string such as x' OR '1'='1 -- as feedback and checks that it is stored as ordinary text. It does not become executable SQL.
+## 6. SQL injection protection
+
+The FoodLink procedures use static SQL and receive user input through PL/SQL parameters. The input is used as values rather than being concatenated into SQL command text. This helps prevent input from being interpreted as executable SQL.
+
+The repository contains a test script at `plsql/tests/09_test_sql_injection.sql`, which checks whether an SQL-injection-like feedback string is stored as ordinary text. I have not run this test as part of the completed work, so I am not reporting a test result for it.
 
 ## 7. Testing date-dependent rules
 
-The function can be tested with both weekday and weekend dates using the date parameter. The trigger test temporarily adds today's date to HOLIDAYS, attempts INSERT, UPDATE and DELETE, and checks that each attempt is denied and logged. It then removes the temporary holiday. On a non-holiday weekend, the test also checks that an INSERT and DELETE are allowed and logged.
+I tested FN_IS_RESTRICTED_DAY with weekday and weekend dates. I also ran the DML rule test, which attempts INSERT, UPDATE and DELETE operations on DONOR and checks the audit log for denied attempts. A temporary holiday entry is used by the test where needed and is removed afterwards.
 
-## 8. Feedback
+I also ran the query that lists public holidays for the upcoming calendar month. The date range is based on calendar-month boundaries, including when the year changes.
 
-[Complete this section after running the tests. Explain what worked well, what was difficult, and what you would improve with more time.]
+## 8. Personal feedback
 
-## Evidence to add
+This phase helped me understand how triggers, functions and audit logging can work together to enforce database rules. I also learned why an autonomous transaction is useful when a denied operation still needs to be recorded. Setting up the security role helped me understand the idea of least privilege.
 
-- Screenshot of the FoodLink PDB name and successful table creation.
-- Screenshot of function and trigger compilation.
-- Screenshot of denied INSERT, UPDATE and DELETE attempts.
-- Screenshot showing DENIED rows in AUDIT_LOG.
-- Screenshot showing an allowed weekend operation.
-- Screenshot of the SQL injection test.
-- Both TKPROF output files and a screenshot of the comparison.
-- Screenshot showing that a user without required privileges is blocked.
+One challenging part was testing rules that depend on the current date, because weekday operations are blocked by design. I also had to distinguish between preparing SQL Trace scripts and actually generating and analysing trace results. With more time, I would complete the TKPROF comparison and run the remaining security test so the report includes those results too.
+
+## 9. Remaining work
+
+- Run both SQL Trace scripts in a permitted test environment and generate the trace files.
+- Format both trace files with TKPROF and complete the performance comparison using actual results.
+- Run the SQL injection test and record its actual outcome.
+
+No TKPROF measurements or results for the pending SQL injection test are claimed in this report.

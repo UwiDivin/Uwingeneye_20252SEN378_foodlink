@@ -43,6 +43,19 @@ The database was implemented using Oracle Database 21c. The work includes:
 
 SQL scripts are organized under the `database/` folder. Demonstration queries are in [queries](queries/), and SQL Developer evidence is in [screenshots](screenshots/).
 
+## Phase VI – PL/SQL rules, auditing and security
+
+Phase VI adds database rules and controls to help protect the FoodLink data. The implementation includes:
+
+- A function that checks whether a date is a restricted working day, including public holidays.
+- Simple triggers and a compound trigger that enforce the DML rules.
+- An audit procedure and audit log for recording allowed and denied DML attempts.
+- A database role for controlling access.
+
+The related PL/SQL scripts are in [plsql/triggers](plsql/triggers/), the security role script is in [database/ddl](database/ddl/), and the holiday query is in [queries](queries/).
+
+The [Phase VI report](docs/phase6_report.md) explains the implementation, testing completed, and work that remains. SQL Trace/TKPROF output and the SQL injection test have not been completed, so no performance measurements or test results are claimed for them. The trace scripts are available in [trace](trace/).
+
 ## Tools used
 
 - Oracle Database 21c

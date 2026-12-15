@@ -73,13 +73,13 @@ This project was also consulted for general reference: [Food Donation App](https
 
 ## Phase VII – Interactive dashboard and data pipeline
 
-The project includes a local Python Streamlit dashboard connected to the Oracle Database 21c FoodLink PDB. Its implemented sections include database overview statistics, record browsing, donation registration and updates, community request review, donation analytics, and food expiry alerts.
+The project includes a local Python Streamlit dashboard connected to the Oracle Database 21c FoodLink PDB. Its implemented sections include database overview statistics, record browsing, donation registration and updates, community request review, donation analytics, food expiry alerts, and an allocation tracking tab for request-to-donation assignments and collection status.
 
 - [Phase VII progress report](docs/phase7_progress_report.md)
 - [Data pipeline diagram](docs/design/data_pipeline.md)
 - [Security demonstration guide](docs/security_demo_guide.md)
 
-The dashboard's analytics and expiry-alert sections have been confirmed working. Allocation tracking is not included. Full end-to-end testing, adding the finalized application source to this repository, and the live security demonstration remain pending. The dashboard does not bypass the database's PL/SQL restrictions or access controls.
+The dashboard has been opened successfully and all six tabs are visible. Analytics and expiry alerts have been confirmed working. The Allocation Tracking tab is present, but it currently has no rows because no allocation records have been entered. Full end-to-end testing, adding the finalized application source to this repository, and the live security demonstration remain pending. The dashboard does not bypass the database's PL/SQL restrictions or access controls.
 
 ### Running the dashboard locally
 

@@ -55,6 +55,6 @@ The demonstration must use the actual configured database accounts and privilege
 
 ## 7. Current status
 
-The dashboard has been opened successfully and all six tabs are visible. Analytics and expiry alerts have been confirmed working against the connected Oracle database. The Allocation Tracking tab is present, but its table is empty because no allocation records are currently available. The full end-to-end test, the repository copy of the final application source, and the live security demonstration remain pending.
+The dashboard has been opened successfully and all six tabs are visible. Analytics and expiry alerts have been confirmed working against the connected Oracle database. The Allocation Tracking tab is present, but its table is empty because no allocation records are currently available. The application source (`app.py`) is now committed in the repository root. Full end-to-end testing and the live security demonstration remain pending.
 
 This report records the current implementation status and does not claim that pending tasks have been completed.

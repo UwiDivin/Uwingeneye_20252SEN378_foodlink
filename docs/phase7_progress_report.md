@@ -30,6 +30,7 @@ The following features have been implemented in the local application and confir
 - Community request review and decision form.
 - Donation analytics grouped by availability status.
 - Expiry alerts for active, available donations that have expired or are due to expire within seven days.
+- Allocation Tracking tab to display request-to-donation allocations, pickup dates and collection statuses. The tab currently shows the empty-state message because no allocation records have been entered in `REQUEST_DONATION`.
 
 The donation registration and update forms are subject to the database's existing PL/SQL rules. The dashboard does not remove or bypass those rules.
 
@@ -40,7 +41,7 @@ The following work is not yet complete:
 - Add the final application source file to the repository after the local version is finalized.
 - Demonstrate the database security controls during the project demonstration.
 
-Allocation tracking is outside the current dashboard scope and is not included in this phase's implemented feature list.
+Allocation tracking is now included in the local dashboard interface. Its display can be verified, but populated allocation results have not been demonstrated because the allocation table currently has no records.
 
 ## 5. Data pipeline
 
@@ -54,6 +55,6 @@ The demonstration must use the actual configured database accounts and privilege
 
 ## 7. Current status
 
-The dashboard's analytics and expiry-alert sections have been confirmed working against the connected Oracle database. The full end-to-end test, the repository copy of the final application source, and the live security demonstration remain pending. Allocation tracking is not included in the current scope.
+The dashboard has been opened successfully and all six tabs are visible. Analytics and expiry alerts have been confirmed working against the connected Oracle database. The Allocation Tracking tab is present, but its table is empty because no allocation records are currently available. The full end-to-end test, the repository copy of the final application source, and the live security demonstration remain pending.
 
 This report records the current implementation status and does not claim that pending tasks have been completed.

@@ -7,7 +7,7 @@ This guide is a plan for demonstrating the database security work already docume
 Show that FoodLink uses database-side controls rather than relying only on the dashboard to protect data. The demonstration should cover:
 - The FOODLINK_APP_ROLE role.
 - Approved EXECUTE privileges on the program units granted to that role.
-- The absence of unrestricted direct INSERT, UPDATE and DELETE privileges on operational tables for the application account.
+- The actual privileges of the application account, including whether it has any direct INSERT, UPDATE or DELETE grants on operational tables. The role script itself grants EXECUTE on approved program units; the account's complete effective privileges must be checked separately.
 - The PL/SQL date rules and audit logging.
 
 ## Before the demonstration

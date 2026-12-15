@@ -36,13 +36,11 @@ The donation registration and update forms are subject to the database's existin
 ## 4. Remaining implementation and verification
 
 The following work is not yet complete:
-- Add the Allocation Tracking tab using REQUEST_DONATION, FOOD_REQUEST, DONATION and related tables.
-- Test allocation tracking against the actual PDB data.
 - Complete a full end-to-end demonstration of all dashboard features.
 - Add the final application source file to the repository after the local version is finalized.
 - Demonstrate the database security controls during the project demonstration.
 
-The allocation feature is planned as a read-only view first. Any later changes to collection status or pickup dates must respect the database's existing security rules.
+Allocation tracking is outside the current dashboard scope and is not included in this phase's implemented feature list.
 
 ## 5. Data pipeline
 
@@ -56,6 +54,6 @@ The demonstration must use the actual configured database accounts and privilege
 
 ## 7. Current status
 
-The dashboard's analytics and expiry-alert sections have been confirmed working against the connected Oracle database. Allocation tracking, the full end-to-end test, the repository copy of the final application source, and the live security demonstration remain pending.
+The dashboard's analytics and expiry-alert sections have been confirmed working against the connected Oracle database. The full end-to-end test, the repository copy of the final application source, and the live security demonstration remain pending. Allocation tracking is not included in the current scope.
 
 This report records the current implementation status and does not claim that pending tasks have been completed.

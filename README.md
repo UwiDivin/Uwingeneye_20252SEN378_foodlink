@@ -62,6 +62,9 @@ The [Phase VI report](docs/phase6_report.md) explains the implementation, testin
 - SQL Developer and SQL*Plus
 - SQL and PL/SQL
 - Python
+- Streamlit
+- python-oracledb
+- Pandas
 - Git and GitHub
 
 ## Reference
@@ -76,5 +79,25 @@ The project includes a local Python Streamlit dashboard connected to the Oracle 
 - [Data pipeline diagram](docs/design/data_pipeline.md)
 - [Security demonstration guide](docs/security_demo_guide.md)
 
-The dashboard's analytics and expiry-alert sections have been confirmed working. Allocation tracking, full end-to-end testing, adding the finalized application source to this repository, and the live security demonstration remain pending. The dashboard does not bypass the database's PL/SQL restrictions or access controls.
+The dashboard's analytics and expiry-alert sections have been confirmed working. Allocation tracking is not included. Full end-to-end testing, adding the finalized application source to this repository, and the live security demonstration remain pending. The dashboard does not bypass the database's PL/SQL restrictions or access controls.
+
+### Running the dashboard locally
+
+1. Install Python on the computer.
+2. Open a terminal in the dashboard application folder.
+3. Install the required packages:
+
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+
+4. Start the dashboard:
+
+   ```bash
+   python -m streamlit run app.py
+   ```
+
+5. Enter the Oracle connection details in the dashboard when prompted. Do not store database passwords in the source code or commit them to GitHub.
+
+The dashboard source file (`app.py`) must be present in the application folder before these commands can run.
 

@@ -74,6 +74,7 @@ The project includes a local Python Streamlit dashboard connected to the Oracle 
 
 - [Phase VII progress report](docs/phase7_progress_report.md)
 - [Data pipeline diagram](docs/design/data_pipeline.md)
+- [Security demonstration guide](docs/security_demo_guide.md)
 
 The dashboard's analytics and expiry-alert sections have been confirmed working. Allocation tracking, full end-to-end testing, adding the finalized application source to this repository, and the live security demonstration remain pending. The dashboard does not bypass the database's PL/SQL restrictions or access controls.
 

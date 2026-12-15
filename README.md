@@ -79,7 +79,7 @@ The project includes a local Python Streamlit dashboard connected to the Oracle 
 - [Data pipeline diagram](docs/design/data_pipeline.md)
 - [Security demonstration guide](docs/security_demo_guide.md)
 
-The dashboard has been opened successfully and all six tabs are visible. Analytics and expiry alerts have been confirmed working. The Allocation Tracking tab is present, but it currently has no rows because no allocation records have been entered. Full end-to-end testing, adding the finalized application source to this repository, and the live security demonstration remain pending. The dashboard does not bypass the database's PL/SQL restrictions or access controls.
+The dashboard has been opened successfully and all six tabs are visible. Analytics and expiry alerts have been confirmed working. The Allocation Tracking tab is present, but it currently has no rows because no allocation records have been entered. The application source (`app.py`) is now committed in the repository root. Full end-to-end testing and the live security demonstration remain pending. The dashboard does not bypass the database's PL/SQL restrictions or access controls.
 
 ### Running the dashboard locally
 

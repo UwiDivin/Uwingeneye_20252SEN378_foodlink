@@ -67,3 +67,13 @@ The [Phase VI report](docs/phase6_report.md) explains the implementation, testin
 ## Reference
 
 This project was also consulted for general reference: [Food Donation App](https://github.com/anuradha-menon/Food_Donation_App). It is not the source of the project's dataset.
+
+## Phase VII – Interactive dashboard and data pipeline
+
+The project includes a local Python Streamlit dashboard connected to the Oracle Database 21c FoodLink PDB. Its implemented sections include database overview statistics, record browsing, donation registration and updates, community request review, donation analytics, and food expiry alerts.
+
+- [Phase VII progress report](docs/phase7_progress_report.md)
+- [Data pipeline diagram](docs/design/data_pipeline.md)
+
+The dashboard's analytics and expiry-alert sections have been confirmed working. Allocation tracking, full end-to-end testing, adding the finalized application source to this repository, and the live security demonstration remain pending. The dashboard does not bypass the database's PL/SQL restrictions or access controls.
+

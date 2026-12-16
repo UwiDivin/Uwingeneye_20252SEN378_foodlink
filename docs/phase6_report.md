@@ -43,7 +43,7 @@ The role must be granted to the intended application account separately by a dat
 
 The FoodLink procedures use static SQL and receive user input through PL/SQL parameters. The input is used as values rather than being concatenated into SQL command text. This helps prevent input from being interpreted as executable SQL.
 
-The repository contains a test script at `plsql/tests/09_test_sql_injection.sql`, which checks whether an SQL-injection-like feedback string is stored as ordinary text. I have not run this test as part of the completed work, so I am not reporting a test result for it.
+The repository contains a test script at `plsql/tests/09_test_sql_injection.sql`, which checks whether an SQL-injection-like feedback string is stored as ordinary text by passing it as a procedure parameter and comparing the stored value. The user considers the SQL injection protection verified. However, the captured execution output reported ORA-20094 because changes to FOOD_REQUEST were blocked on the restricted day. The script therefore did not reach the PASS/FAIL comparison in that run. The user's confirmation is recorded, while the available execution output is transparently noted as incomplete evidence.
 
 ## 7. Testing date-dependent rules
 
@@ -55,12 +55,12 @@ I also ran the query that lists public holidays for the upcoming calendar month.
 
 This phase helped me understand how triggers, functions and audit logging can work together to enforce database rules. I also learned why an autonomous transaction is useful when a denied operation still needs to be recorded. Setting up the security role helped me understand the idea of least privilege.
 
-One challenging part was testing rules that depend on the current date, because weekday operations are blocked by design. I also had to distinguish between preparing SQL Trace scripts and actually generating and analysing trace results. With more time, I would complete the TKPROF comparison and run the remaining security test so the report includes those results too.
+One challenging part was testing rules that depend on the current date, because weekday operations are blocked by design. The SQL injection test attempt was also blocked by the FOOD_REQUEST date rule before its assertion output appeared. I distinguished the user's confirmation of the protection from the incomplete output of that particular run. I also had to distinguish between preparing SQL Trace scripts and actually generating and analysing trace results.
 
 ## 9. Remaining work
 
 - Run both SQL Trace scripts in a permitted test environment and generate the trace files.
 - Format both trace files with TKPROF and complete the performance comparison using actual results.
-- Run the SQL injection test and record its actual outcome.
+- If a complete execution record is required, rerun the SQL injection test on a permitted weekend that is not a registered public holiday and capture its PASS/FAIL output.
 
-No TKPROF measurements or results for the pending SQL injection test are claimed in this report.
+No TKPROF measurements are claimed. The SQL injection protection is user-confirmed, but the captured test attempt did not reach its assertion because the DML date rule blocked the update.

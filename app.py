@@ -200,26 +200,21 @@ try:
                             try:
                                 with get_connection() as db:
                                     with db.cursor() as cursor:
-                                        cursor.execute("""
-                                            INSERT INTO DONATION (
-                                                Donation_ID,
-                                                Donor_ID,
-                                                Food_Item_ID,
-                                                Quantity,
-                                                Unit,
-                                                Expiry_Date
-                                            )
-                                            VALUES (
-                                                :1, :2, :3, :4, :5, :6
-                                            )
-                                        """, [
-                                            donation_id.strip(),
-                                            donor[0],
-                                            item[0],
-                                            quantity,
-                                            unit,
-                                            expiry
-                                        ])
+                                        message = cursor.var(
+                                            oracledb.DB_TYPE_VARCHAR, size=4000
+                                        )
+                                        cursor.callproc(
+                                            "PR_REGISTER_DONATION",
+                                            [
+                                                donation_id.strip(),
+                                                donor[0],
+                                                item[0],
+                                                quantity,
+                                                unit,
+                                                expiry,
+                                                message
+                                            ]
+                                        )
 
                                     db.commit()
 
@@ -279,16 +274,18 @@ try:
                         try:
                             with get_connection() as db:
                                 with db.cursor() as cursor:
-                                    cursor.execute("""
-                                        UPDATE DONATION
-                                        SET Availability_Status = :1,
-                                            Record_Status = :2
-                                        WHERE Donation_ID = :3
-                                    """, [
-                                        new_availability,
-                                        new_record_status,
-                                        selected_donation[0]
-                                    ])
+                                    message = cursor.var(
+                                        oracledb.DB_TYPE_VARCHAR, size=4000
+                                    )
+                                    cursor.callproc(
+                                        "PR_UPDATE_DONATION_STATUS",
+                                        [
+                                            selected_donation[0],
+                                            new_availability,
+                                            new_record_status,
+                                            message
+                                        ]
+                                    )
 
                                 db.commit()
 
@@ -392,30 +389,26 @@ try:
                             try:
                                 with get_connection() as db:
                                     with db.cursor() as cursor:
-                                        cursor.execute("""
-                                            UPDATE FOOD_REQUEST
-                                            SET Request_Status = :1,
-                                                Admin_ID = :2,
-                                                Decision_Date =
-                                                    CASE
-                                                        WHEN :3 IN (
-                                                            'Approved',
-                                                            'Rejected'
-                                                        )
-                                                        THEN SYSDATE
-                                                        ELSE NULL
-                                                    END,
-                                                Feedback_Message = :4,
-                                                Rejection_Reason = :5
-                                            WHERE Request_ID = :6
-                                        """, [
-                                            decision,
-                                            admin_id,
-                                            decision,
-                                            feedback.strip() or None,
-                                            reason.strip() or None,
-                                            selected_request[0]
-                                        ])
+                                        feedback_value = cursor.var(
+                                            oracledb.DB_TYPE_VARCHAR, size=4000
+                                        )
+                                        feedback_value.setvalue(
+                                            0, feedback.strip() or None
+                                        )
+                                        message = cursor.var(
+                                            oracledb.DB_TYPE_VARCHAR, size=4000
+                                        )
+                                        cursor.callproc(
+                                            "PR_REVIEW_REQUEST",
+                                            [
+                                                selected_request[0],
+                                                admin_id,
+                                                decision,
+                                                feedback_value,
+                                                reason.strip() or None,
+                                                message
+                                            ]
+                                        )
 
                                     db.commit()
 
@@ -668,6 +661,142 @@ try:
 
             else:
                 st.info("No food allocations have been recorded yet.")
+
+            st.divider()
+            st.subheader("Assign a Donation to an Approved Request")
+
+            approved_requests = load_options("""
+                SELECT fr.Request_ID, co.Org_Name
+                FROM FOOD_REQUEST fr
+                JOIN COMMUNITY_ORGANIZATION co
+                    ON fr.Org_ID = co.Org_ID
+                WHERE fr.Request_Status = 'Approved'
+                ORDER BY fr.Request_Date DESC
+            """)
+
+            available_donations = load_options("""
+                SELECT d.Donation_ID, fi.Food_Item_Name,
+                       d.Quantity, d.Unit
+                FROM DONATION d
+                JOIN FOOD_ITEM fi
+                    ON d.Food_Item_ID = fi.Food_Item_ID
+                WHERE d.Availability_Status = 'Available'
+                  AND d.Record_Status = 'Active'
+                  AND (d.Expiry_Date IS NULL
+                       OR TRUNC(d.Expiry_Date) >= TRUNC(SYSDATE))
+                  AND NOT EXISTS (
+                      SELECT 1
+                      FROM REQUEST_DONATION rd
+                      WHERE rd.Donation_ID = d.Donation_ID
+                  )
+                ORDER BY d.Expiry_Date NULLS LAST
+            """)
+
+            if not approved_requests:
+                st.info("There are no approved requests available for allocation.")
+            elif not available_donations:
+                st.info("There are no unassigned, active donations available.")
+            else:
+                with st.form("assign_donation_form"):
+                    request_choice = st.selectbox(
+                        "Approved request",
+                        approved_requests,
+                        format_func=lambda x: f"{x[0]} - {x[1]}"
+                    )
+                    donation_choice = st.selectbox(
+                        "Available donation",
+                        available_donations,
+                        format_func=lambda x: (
+                            f"{x[0]} - {x[1]} ({x[2]} {x[3]})"
+                        )
+                    )
+                    pickup_date = st.date_input("Pickup date")
+                    assign = st.form_submit_button("Assign Donation")
+
+                    if assign:
+                        try:
+                            with get_connection() as db:
+                                with db.cursor() as cursor:
+                                    message = cursor.var(
+                                        oracledb.DB_TYPE_VARCHAR, size=4000
+                                    )
+                                    cursor.callproc(
+                                        "PR_ASSIGN_DONATION",
+                                        [
+                                            request_choice[0],
+                                            donation_choice[0],
+                                            pickup_date,
+                                            message
+                                        ]
+                                    )
+                                db.commit()
+
+                            st.success(
+                                message.getvalue()
+                                or "Donation assigned successfully."
+                            )
+                            st.rerun()
+                        except Exception as error:
+                            st.error(f"Could not assign donation: {error}")
+
+            st.subheader("Update Collection Status")
+            allocation_choices = load_options("""
+                SELECT rd.Request_ID, rd.Donation_ID,
+                       co.Org_Name, rd.Collection_Status
+                FROM REQUEST_DONATION rd
+                JOIN FOOD_REQUEST fr
+                    ON rd.Request_ID = fr.Request_ID
+                JOIN COMMUNITY_ORGANIZATION co
+                    ON fr.Org_ID = co.Org_ID
+                ORDER BY rd.Pickup_Date DESC
+            """)
+
+            if allocation_choices:
+                allocation_choice = st.selectbox(
+                    "Select allocation",
+                    allocation_choices,
+                    format_func=lambda x: (
+                        f"Request {x[0]} / Donation {x[1]} - "
+                        f"{x[2]} ({x[3]})"
+                    )
+                )
+                with st.form("collection_status_form"):
+                    collection_status = st.selectbox(
+                        "Collection status",
+                        ["Scheduled", "Collected", "Not Collected"],
+                        index=[
+                            "Scheduled", "Collected", "Not Collected"
+                        ].index(allocation_choice[3])
+                    )
+                    update_collection = st.form_submit_button(
+                        "Update Collection Status"
+                    )
+                    if update_collection:
+                        try:
+                            with get_connection() as db:
+                                with db.cursor() as cursor:
+                                    message = cursor.var(
+                                        oracledb.DB_TYPE_VARCHAR, size=4000
+                                    )
+                                    cursor.callproc(
+                                        "PR_UPDATE_COLLECTION_STATUS",
+                                        [
+                                            allocation_choice[0],
+                                            allocation_choice[1],
+                                            collection_status,
+                                            message
+                                        ]
+                                    )
+                                db.commit()
+                            st.success(
+                                message.getvalue()
+                                or "Collection status updated."
+                            )
+                            st.rerun()
+                        except Exception as error:
+                            st.error(
+                                f"Could not update collection status: {error}"
+                            )
 
 except Exception as error:
     st.error(f"Database error: {error}")

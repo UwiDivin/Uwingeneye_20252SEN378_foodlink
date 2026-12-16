@@ -65,16 +65,3 @@ The SQL injection test script (`plsql/tests/09_test_sql_injection.sql`) was atte
 The dashboard has been opened successfully and all six tabs are visible. Oracle connectivity, analytics and expiry alerts have been confirmed by the user. The application source (`app.py`) and dependencies (`requirements.txt`) are committed in the repository root. Audit-log records, including denied records, were retrieved. The restricted-day rule blocked an attempted FOOD_REQUEST change. The SQL injection test was attempted but its execution was blocked by the date rule before the injection assertion could be confirmed. Full end-to-end testing of all dashboard write operations and final evidence capture remain outstanding.
 
 This report distinguishes user-confirmed functionality from tests whose execution output has not yet demonstrated a complete pass.
-
-
-## Dashboard operation improvements
-
-The dashboard source has been updated to use controlled PL/SQL procedures for donation registration, donation status changes, and request review. Allocation Tracking now includes forms to assign an eligible donation to an approved request and update its collection status.
-
-Two supporting procedures were added:
-- `PR_UPDATE_DONATION_STATUS`
-- `PR_UPDATE_COLLECTION_STATUS`
-
-The assignment procedure now checks that a donation has not already been allocated to another request. The application role grant script was extended with the read-only table privileges and procedure execution privileges needed by the dashboard.
-
-**Deployment and verification status:** These code and SQL changes are committed to GitHub, but the new procedures and grants still need to be run in the user's Oracle PDB. The updated dashboard must then be launched and tested locally. No claim is made that the new operations have already passed live database testing.

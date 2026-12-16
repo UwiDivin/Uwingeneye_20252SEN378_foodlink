@@ -101,14 +101,3 @@ Full end-to-end testing of donation registration, donation updates and request r
 5. Enter the Oracle connection details in the dashboard when prompted. Do not store database passwords in the source code or commit them to GitHub.
 
 The dashboard source file (`app.py`) must be present in the application folder before these commands can run.
-
-
-### Applying the Phase VII dashboard procedures
-
-Before using the updated dashboard with a dedicated application account, run the following SQL scripts as the FoodLink schema owner:
-
-1. `plsql/procedures/04_pr_update_donation_status.sql`
-2. `plsql/procedures/05_pr_update_collection_status.sql`
-3. `database/ddl/07_phase7_dashboard_grants.sql`
-
-The grant script assumes `FOODLINK_APP_ROLE` already exists. Grant that role to the intended dashboard account separately. The dashboard uses SELECT access for reading records and PL/SQL procedures for controlled write operations.

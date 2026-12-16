@@ -74,3 +74,25 @@ Capture screenshots only after each query or test has actually run:
 - Distinguish existing Phase VI tests from any new demonstration.
 - Do not claim a successful SQL injection assertion, privilege test or denied-operation test without the actual output.
 - Do not expose passwords, private connection details or sensitive personal data in evidence.
+
+
+## Phase VII dashboard procedure controls
+
+The updated dashboard source now routes write operations through these PL/SQL procedures rather than issuing direct table INSERT/UPDATE statements:
+- `PR_REGISTER_DONATION` – register a donation.
+- `PR_UPDATE_DONATION_STATUS` – change donation availability and record status.
+- `PR_REVIEW_REQUEST` – approve or reject a pending community request.
+- `PR_ASSIGN_DONATION` – allocate an eligible donation to an approved request.
+- `PR_UPDATE_COLLECTION_STATUS` – update the allocation's collection progress.
+
+The assignment procedure also checks that a donation has not already been assigned to another request.
+
+For a fresh deployment of the Phase VII additions, run the following as the FoodLink schema owner, in this order:
+1. `plsql/procedures/03_pr_assign_donation.sql` (updated assignment validation).
+2. `plsql/procedures/04_pr_update_donation_status.sql`.
+3. `plsql/procedures/05_pr_update_collection_status.sql`.
+4. `database/ddl/07_phase7_dashboard_grants.sql`.
+
+The new grant script assumes `FOODLINK_APP_ROLE` already exists; it does not recreate the role. It grants SELECT on the tables read by the dashboard and EXECUTE on the approved procedures and functions. It does not grant direct INSERT, UPDATE or DELETE on the operational tables.
+
+**Important:** The GitHub source changes are committed, but the SQL additions still require execution in the local Oracle PDB. The updated dashboard operations have not yet been live-tested against that PDB.

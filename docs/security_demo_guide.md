@@ -1,6 +1,6 @@
 # FoodLink Rwanda – Security Demonstration Guide
 
-This guide is a plan for demonstrating the database security work already documented in the Phase VI report. It is not a record that a new security test has been executed.
+This guide combines the planned security demonstration with the results reported so far. It distinguishes checks the user has confirmed from tests whose captured output did not reach a complete assertion.
 
 ## Demonstration objective
 
@@ -9,6 +9,18 @@ Show that FoodLink uses database-side controls rather than relying only on the d
 - Approved EXECUTE privileges on the program units granted to that role.
 - The actual privileges of the application account, including whether it has any direct INSERT, UPDATE or DELETE grants on operational tables. The role script itself grants EXECUTE on approved program units; the account's complete effective privileges must be checked separately.
 - The PL/SQL date rules and audit logging.
+- SQL injection protection, using the existing test script and its actual output.
+
+## Results recorded so far
+
+| Check | Current result | Evidence / qualification |
+|---|---|---|
+| Role, privilege and trigger inspection | Checked by user | The user reported completing the inspection; exact query output was not provided in this guide. |
+| Audit log | Verified by user | Audit-log query returned records. |
+| Denied audit records | Verified by user | Query filtered to DENIED returned records. This confirms denied entries exist in the log; it does not by itself identify which specific test created them. |
+| Restricted-day DML rule | Verified | An attempted FOOD_REQUEST change returned ORA-20094 and the message that changes are allowed only on weekends that are not public holidays. |
+| SQL injection protection | User-confirmed; execution evidence incomplete | The user considers the protection verified. The attempted test script was blocked by ORA-20094 before its injection-string assertion could be confirmed in the captured output. |
+| SQL Trace/TKPROF | Not executed | No performance measurements are claimed. |
 
 ## Before the demonstration
 
@@ -36,13 +48,15 @@ If the current application account has different grants, report what the databas
 
 ### 4. Explain the date rule and audit log
 
-Use the existing Phase VI report and SQL scripts to explain how the restricted-day function and triggers enforce the date rule, and how the autonomous audit procedure can retain a denied-attempt record.
+Show how the restricted-day function and triggers enforce the date rule, and how the autonomous audit procedure can retain a denied-attempt record. The recorded FOOD_REQUEST attempt was blocked with ORA-20094. The user also confirmed that audit-log and DENIED-result queries returned records.
 
-If performing a live test, use the existing approved test scripts and a suitable test environment. Do not disable triggers or remove restrictions to make the demonstration pass.
+### 5. Explain SQL injection protection accurately
 
-### 5. Show the dashboard connection
+The existing test is `plsql/tests/09_test_sql_injection.sql`. The user considers the protection verified, but the recorded attempt was blocked by the restricted-day rule before the injection-string assertion was shown. If a complete test output is required, run the script on a permitted weekend that is not a registered public holiday and capture its PASS/FAIL output. Do not disable triggers or remove restrictions to force the test.
 
-Demonstrate that the Streamlit dashboard connects to the Oracle PDB and reads the operational records. Explain that dashboard write operations are still subject to Oracle constraints, triggers and privileges.
+### 6. Show the dashboard connection
+
+Demonstrate that the Streamlit dashboard connects to the Oracle PDB and reads the operational records. Explain that dashboard write operations remain subject to Oracle constraints, triggers and privileges.
 
 ## Evidence to capture
 
@@ -50,11 +64,13 @@ Capture screenshots only after each query or test has actually run:
 - The connected PDB and demonstration account (hide sensitive information).
 - FOODLINK_APP_ROLE and its actual granted privileges.
 - The relevant PL/SQL function/trigger status.
-- A real audit-log result from an executed test.
-- The dashboard connected to the database.
+- Audit-log rows, including a DENIED result.
+- The ORA-20094 restricted-day result.
+- The SQL injection script's complete output if it is successfully rerun.
+- The dashboard connected to the database and its six tabs.
 
 ## Reporting rules
 
 - Distinguish existing Phase VI tests from any new demonstration.
-- Do not claim a successful denied-DML test, privilege test or audit result without the actual output.
+- Do not claim a successful SQL injection assertion, privilege test or denied-operation test without the actual output.
 - Do not expose passwords, private connection details or sensitive personal data in evidence.

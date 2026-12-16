@@ -21,7 +21,7 @@ The dashboard connects to the FoodLink PDB using the service name configured in 
 
 ## 3. Implemented dashboard features
 
-The following features have been implemented in the local application and confirmed working by opening the dashboard:
+The following features are implemented in the repository's `app.py` and the user has confirmed that the dashboard opens with all six tabs visible:
 - Oracle database connection.
 - Overview counts for donors, community organizations, food items, donations and requests.
 - Browsing the eight operational tables.
@@ -32,29 +32,36 @@ The following features have been implemented in the local application and confir
 - Expiry alerts for active, available donations that have expired or are due to expire within seven days.
 - Allocation Tracking tab to display request-to-donation allocations, pickup dates and collection statuses. The tab currently shows the empty-state message because no allocation records have been entered in `REQUEST_DONATION`.
 
-The donation registration and update forms are subject to the database's existing PL/SQL rules. The dashboard does not remove or bypass those rules.
+The user has confirmed that the Oracle connection works and that analytics and expiry alerts work against the connected database. The donation registration, donation update and request-review write operations have not yet been fully demonstrated end to end. The dashboard does not remove or bypass the database's existing PL/SQL rules.
 
-## 4. Remaining implementation and verification
-
-The following work is not yet complete:
-- Complete a full end-to-end demonstration of all dashboard features.
-- Add the final application source file to the repository after the local version is finalized.
-- Demonstrate the database security controls during the project demonstration.
-
-Allocation tracking is now included in the local dashboard interface. Its display can be verified, but populated allocation results have not been demonstrated because the allocation table currently has no records.
-
-## 5. Data pipeline
+## 4. Data pipeline
 
 The data pipeline is documented in [Data Pipeline Diagram](design/data_pipeline.md). It shows the movement from source CSV data through staging, cleaning and normalization into the operational Oracle tables, then to database views and the Streamlit dashboard.
 
-## 6. Security demonstration plan
+## 5. Security verification status
 
-The database security demonstration should use the existing FOODLINK_APP_ROLE and approved program units. It should show that the application account is not given unrestricted direct DML access to operational tables, and that database rules and audit logging remain active.
+The user checked the database role/privilege and trigger information. The user also confirmed that audit-log queries returned records, including records with a DENIED result.
 
-The demonstration must use the actual configured database accounts and privileges. Do not claim a privilege test or a denied-operation result unless it has been run and the result has been captured.
+A DML attempt against `FOOD_REQUEST` returned:
+
+```text
+ORA-20094: Changes to FOOD_REQUEST are blocked today. DML is allowed only on weekends that are not public holidays.
+```
+
+This confirms that the restricted-day rule blocked that attempted change.
+
+The SQL injection test script (`plsql/tests/09_test_sql_injection.sql`) was attempted. Its execution output showed that the update was blocked by the same `ORA-20094` date rule. The user considers the SQL injection protection verified, but the captured output does not show the script reaching its injection-string assertion. Therefore, this report records the user's confirmation separately from the execution evidence; the script's successful assertion is not independently demonstrated by that output.
+
+## 6. Remaining work
+
+- Complete end-to-end testing of donation registration, donation updates and request review through the dashboard on a permitted DML day.
+- Add allocation records in a suitable test scenario if populated allocation tracking evidence is required.
+- Capture final screenshots of the dashboard and actual database outputs, hiding credentials and sensitive information.
+- If required, rerun the SQL injection test on a permitted DML day so its assertion output can be captured.
+- SQL Trace/TKPROF performance testing remains optional and has not been executed.
 
 ## 7. Current status
 
-The dashboard has been opened successfully and all six tabs are visible. Analytics and expiry alerts have been confirmed working against the connected Oracle database. The Allocation Tracking tab is present, but its table is empty because no allocation records are currently available. The application source (`app.py`) is now committed in the repository root. Full end-to-end testing and the live security demonstration remain pending.
+The dashboard has been opened successfully and all six tabs are visible. Oracle connectivity, analytics and expiry alerts have been confirmed by the user. The application source (`app.py`) and dependencies (`requirements.txt`) are committed in the repository root. Audit-log records, including denied records, were retrieved. The restricted-day rule blocked an attempted FOOD_REQUEST change. The SQL injection test was attempted but its execution was blocked by the date rule before the injection assertion could be confirmed. Full end-to-end testing of all dashboard write operations and final evidence capture remain outstanding.
 
-This report records the current implementation status and does not claim that pending tasks have been completed.
+This report distinguishes user-confirmed functionality from tests whose execution output has not yet demonstrated a complete pass.

@@ -16,6 +16,7 @@ AS
     V_AVAILABILITY_STATUS DONATION.AVAILABILITY_STATUS%TYPE;
     V_RECORD_STATUS DONATION.RECORD_STATUS%TYPE;
     V_EXPIRY_DATE DONATION.EXPIRY_DATE%TYPE;
+    V_EXISTING_ASSIGNMENTS NUMBER;
 BEGIN
     -- Check that the request exists and is approved.
     SELECT REQUEST_STATUS
@@ -46,6 +47,18 @@ BEGIN
     IF V_EXPIRY_DATE IS NOT NULL AND V_EXPIRY_DATE < SYSDATE THEN
         RAISE_APPLICATION_ERROR(
             -20023, 'The donation has already expired.'
+        );
+    END IF;
+
+    -- A donation can be assigned to only one request at a time.
+    SELECT COUNT(*)
+    INTO V_EXISTING_ASSIGNMENTS
+    FROM REQUEST_DONATION
+    WHERE DONATION_ID = P_DONATION_ID;
+
+    IF V_EXISTING_ASSIGNMENTS > 0 THEN
+        RAISE_APPLICATION_ERROR(
+            -20027, 'This donation has already been assigned.'
         );
     END IF;
 

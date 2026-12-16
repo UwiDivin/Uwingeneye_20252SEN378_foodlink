@@ -312,6 +312,7 @@ try:
                 FROM FOOD_REQUEST r
                 JOIN COMMUNITY_ORGANIZATION o
                     ON r.Org_ID = o.Org_ID
+                WHERE r.Request_Status = 'Pending'
                 ORDER BY r.Request_Date DESC
             """)
 
@@ -350,10 +351,7 @@ try:
 
                     decision = st.selectbox(
                         "Decision",
-                        ["Pending", "Approved", "Rejected"],
-                        index=[
-                            "Pending", "Approved", "Rejected"
-                        ].index(selected_request[3])
+                        ["Approved", "Rejected"]
                     )
 
                     admin_id = None

@@ -34,19 +34,17 @@ The project dataset contains 650 sample rows and 35 columns. It is synthetic dem
 ## Oracle database implementation
 
 The database was implemented using Oracle Database 21c. The work includes:
-
-- Creating the operational tables and constraints
-- Creating indexes and views
-- Loading raw data into staging
-- Cleaning and transferring data into operational tables
-- Testing referential actions and validating the loaded data
+- Creating the operational tables and constraints.
+- Creating indexes and views.
+- Loading raw data into staging.
+- Cleaning and transferring data into operational tables.
+- Testing referential actions and validating the loaded data.
 
 SQL scripts are organized under the `database/` folder. Demonstration queries are in [queries](queries/), and SQL Developer evidence is in [screenshots](screenshots/).
 
 ## Phase VI – PL/SQL rules, auditing and security
 
-Phase VI adds database rules and controls to help protect the FoodLink data. The implementation includes:
-
+Phase VI adds database rules and controls to help protect FoodLink data. The implementation includes:
 - A function that checks whether a date is a restricted working day, including public holidays.
 - Simple triggers and a compound trigger that enforce the DML rules.
 - An audit procedure and audit log for recording allowed and denied DML attempts.
@@ -54,7 +52,7 @@ Phase VI adds database rules and controls to help protect the FoodLink data. The
 
 The related PL/SQL scripts are documented in [the trigger run-order guide](plsql/triggers/README.md). The COMMUNITY_ORGANIZATION trigger is stored as [05_trg_comm_org_rules.sql](plsql/triggers/05_trg_comm_org_rules.sql) (the filename uses the shorter `comm_org` form). The security role script is in [database/ddl](database/ddl/), and the holiday and audit queries are in [queries](queries/).
 
-The [Phase VI report](docs/phase6_report.md) explains the implementation, testing completed, and work that remains. SQL Trace/TKPROF output and the SQL injection test have not been completed, so no performance measurements or test results are claimed for them. The trace scripts are available in [trace](trace/).
+The [Phase VI report](docs/phase6_report.md) explains the implementation and testing. The user has confirmed that audit-log queries returned records, including DENIED entries, and that a FOOD_REQUEST change was blocked by the restricted-day rule with ORA-20094. SQL Trace/TKPROF has not been executed, so no performance measurements are claimed. The SQL injection test was attempted, but the captured execution was blocked by the restricted-day rule before its injection assertion could be confirmed. See the [security demonstration guide](docs/security_demo_guide.md) for the precise status.
 
 ## Tools used
 
@@ -73,13 +71,16 @@ This project was also consulted for general reference: [Food Donation App](https
 
 ## Phase VII – Interactive dashboard and data pipeline
 
-The project includes a local Python Streamlit dashboard connected to the Oracle Database 21c FoodLink PDB. Its implemented sections include database overview statistics, record browsing, donation registration and updates, community request review, donation analytics, food expiry alerts, and an allocation tracking tab for request-to-donation assignments and collection status.
+The project includes a local Python Streamlit dashboard connected to the Oracle Database 21c FoodLink PDB. Its six tabs provide database overview statistics, record browsing, donation registration and updates, community request review, donation analytics, food expiry alerts, and allocation tracking for request-to-donation assignments and collection status.
 
 - [Phase VII progress report](docs/phase7_progress_report.md)
 - [Data pipeline diagram](docs/design/data_pipeline.md)
 - [Security demonstration guide](docs/security_demo_guide.md)
+- [Dashboard source code](app.py)
 
-The dashboard has been opened successfully and all six tabs are visible. Analytics and expiry alerts have been confirmed working. The Allocation Tracking tab is present, but it currently has no rows because no allocation records have been entered. The application source (`app.py`) is now committed in the repository root. Full end-to-end testing and the live security demonstration remain pending. The dashboard does not bypass the database's PL/SQL restrictions or access controls.
+The user has confirmed that the dashboard opens, the Oracle connection works, all six tabs are visible, and analytics and expiry alerts work. The Allocation Tracking tab is present but has no rows because no allocation records have been entered. The application source (`app.py`) and dependencies (`requirements.txt`) are committed in the repository root.
+
+Full end-to-end testing of donation registration, donation updates and request review, plus final evidence screenshots, remain outstanding. The dashboard does not bypass the database's PL/SQL restrictions or access controls.
 
 ### Running the dashboard locally
 
@@ -100,4 +101,3 @@ The dashboard has been opened successfully and all six tabs are visible. Analyti
 5. Enter the Oracle connection details in the dashboard when prompted. Do not store database passwords in the source code or commit them to GitHub.
 
 The dashboard source file (`app.py`) must be present in the application folder before these commands can run.
-

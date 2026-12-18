@@ -1,156 +1,30 @@
-### Source 1: World Bank (2020)
+# FoodLink Rwanda – Research Log
 
-Title: Rwanda Food Smart – Country Diagnostic
+**Student:** Uwingeneye Divin  
+**Student ID:** 20252SEN378  
+**Course:** INSY 8311 – Database Development with PL/SQL  
+**Project:** FoodLink Rwanda – Food Waste Reduction and Redistribution Management System
 
-Organization: World Bank
+The sources below are grouped to meet the Phase 0 research requirements. The key findings summarize the material reviewed, including article abstracts and official source descriptions. Read the full sources before making detailed claims in the final presentation.
 
-Link: https://documents.worldbank.org/curated/en/288911601302842762/pdf/Rwanda-Food-Smart-Country-Diagnostic.pdf
+| # | Source (APA) | Type | Link | Key finding | Gap relevant to FoodLink |
+|---|---|---|---|---|---|
+| 1 | Oroski, F. de A., & da Silva, J. M. (2023). Understanding food waste-reducing platforms: A mini-review. *Waste Management & Research, 41*(4), 816–827. https://doi.org/10.1177/0734242X221135248 | Peer-reviewed research paper | https://pmc.ncbi.nlm.nih.gov/articles/PMC10108325/ | The review explains that digital platforms can connect surplus-food supply and demand and can monitor and generate data about waste. It also cautions that technology alone does not guarantee successful food recovery. | It reviews platform models broadly rather than specifying an Oracle-based workflow for Rwandan donors and community organizations. |
+| 2 | Tanksale, A., Dalal, J., & Dubey, N. (2024). Integrated foodbank network design: Model and a case study. *International Journal of Production Economics, 277*, 109385. https://doi.org/10.1016/j.ijpe.2024.109385 | Peer-reviewed research paper | https://eprints.ncl.ac.uk/300642 | The study models an integrated foodbank network involving donors, foodbanks, redistribution agencies and beneficiaries, considering cost, waste, unmet demand and equity. | Its case study and optimization model do not provide a ready-made operational donation/request database for Rwanda. |
+| 3 | World Bank. (2020). *Rwanda Food Smart: Country diagnostic*. World Bank. | Rwanda report/statistic | https://documents.worldbank.org/curated/en/288911601302842762/pdf/Rwanda-Food-Smart-Country-Diagnostic.pdf | The report discusses food loss and waste in Rwanda and supply-chain issues such as handling, storage and transportation. Quote numerical estimates only with the report's precise definition and page reference. | It examines national and supply-chain challenges, not the day-to-day recording of individual donations, requests, decisions and collections. |
+| 4 | Olio. (n.d.). *Food safety at Olio*. Olio for Business. | Existing food-redistribution system | https://olioapp.com/business/food-safety/ | Olio describes safeguards including food-safety training, checks on condition and dates, suitable storage and collection. It states that businesses must offer food that is safe and within its use-by date. | Olio's operational model is not a Rwanda-specific Oracle database implementation. FoodLink will adapt the general idea of traceable, safety-conscious redistribution to its project scope. |
+| 5 | National Institute of Statistics of Rwanda. (2024). *Rwanda Seasonal Agricultural Survey 2024: Rwa_raw_SeasonC2024_Production* [Data file]. NISR Microdata Catalogue. | Official Rwanda dataset | https://www.microdata.statistics.gov.rw/index.php/catalog/113/datafile/F10 | The catalogue describes this Season C production file as containing 1,949 cases and 96 variables, including agricultural and crop-production information. | It is agricultural survey data, not restaurant donation, community request or collection transactions. It can provide context, but it must not be described as FoodLink's operational donation dataset. Check the catalogue's access and licence conditions before reusing its microdata. |
+| 6 | Oracle. (n.d.). *Database PL/SQL Language Reference, 21c: Overview of PL/SQL*. Oracle. | Technical documentation | https://docs.oracle.com/en/database/oracle/oracle-database/21/lnpls/overview.html | Oracle documents PL/SQL as its procedural extension to SQL and describes subprograms (procedures and functions), packages, triggers and exception handling. | The manual explains the language features, but FoodLink must define its own business rules, such as request approval, quantity validation and food-safety checks. |
+| 7 | Uwingeneye, D. (2026). *FoodLink Food Donation and Request Dataset* [Synthetic demonstration dataset, CSV; 650 rows, 35 columns]. Supplied for the FoodLink Rwanda capstone; documented in `data/dataset_card.md`. | Project working dataset | https://github.com/UwiDivin/Uwingeneye_20252SEN378_foodlink/blob/main/data/dataset_card.md | The project dataset card records 650 rows, 35 columns, 40 exact duplicate rows, and 610 distinct request and donation IDs. Each row pairs a request with a donation record. | It is synthetic demonstration data, not collected from real Rwandan donors or organizations. It is suitable for demonstrating schema, loading and PL/SQL workflows, but cannot support claims about actual donation volumes or community needs. |
 
-Key Findings:
-The report identifies food loss and waste as major
-challenges in Rwanda. It estimates that approximately
-40% of total food production is lost or wasted.
-Tomatoes, maize and rice experience significant losses.
-Poor storage, handling and transportation contribute
-to these challenges.
+## Dataset, licence and privacy notes
 
-Relevance to FoodLink:
-This research supports the need for a food redistribution
-system. It provides justification for donation management,
-inventory tracking and food distribution.
+The project's current operational CSV is synthetic demonstration data, as documented in `data/dataset_card.md`. It is not a third-party dataset and must not be represented as real field-collected data. Its example names, contacts and locations are not real Rwandan operational records.
 
-Research Gap:
-The report discusses food loss at a national and supply
-chain level. FoodLink will focus on managing individual
-donations and connecting donors with recipient organizations.
+The NISR Season C 2024 file is a separate, real agricultural survey dataset. Its catalogue entry reports 1,949 cases and 96 variables. The file includes fields such as farmer identifiers, age and gender; do not copy unnecessary person-level fields into FoodLink. Confirm the dataset-specific access and licence terms before downloading, transforming or redistributing it. The catalogue metadata alone does not establish permission to republish the raw microdata.
 
-### Source 2: NISR (2024)
+## Research conclusion
 
-Title: Comprehensive Food Security and Vulnerability
-Analysis (CFSVA) 2024
+The literature and existing-system review support the need for coordination between surplus-food donors and recipient organizations, clear transaction records, monitoring and food-safety safeguards. FoodLink's implementation addresses a narrower operational problem: recording donors, organizations, food items, donations, requests, administrator decisions, request-to-donation matches and collections in Oracle Database 21c.
 
-Organization: National Institute of Statistics of Rwanda
-
-Link: https://statistics.gov.rw/sites/default/files/documents/2025-07/Rwanda%20CFSVA%202024.pdf
-
-Key Findings:
-The survey covered 9,000 households across Rwanda's
-30 districts. It found that 83% of households were
-food secure, 16% moderately food insecure and
-1% severely food insecure.
-
-Relevance to FoodLink:
-This research provides evidence about food security
-challenges in Rwanda. It supports the importance of
-improving food access through organized food redistribution.
-
-Research Gap:
-The survey focuses on household food security.
-FoodLink will focus on the operational management
-of food donations, inventory and distribution.
-
-### Source 3: UNEP (2024)
-
-Title: Food Waste Index Report 2024
-
-Organization: United Nations Environment Programme
-
-Link: https://wedocs.unep.org/handle/20.500.11822/45230
-
-Key Findings:
-The report estimates that approximately 1.05 billion
-tonnes of food were wasted worldwide in 2022.
-Households accounted for 60%, food services for 28%,
-and retail businesses for 12% of the total.
-
-Relevance to FoodLink:
-The research highlights food waste in restaurants
-and retail businesses, which are potential food donors
-in the FoodLink system.
-
-Research Gap:
-The report examines global food waste.
-FoodLink will focus on managing safe surplus food
-donations and redistributing them to local organizations
-in Rwanda.
-
-### Source 4: FAO (2026)
-
-Title: Food Loss and Waste Database
-
-Organization: Food and Agriculture Organization
-of the United Nations
-
-Link: https://www.fao.org/platform-food-loss-waste/flw-data
-
-Key Findings:
-The FAO database contains more than 700 publications
-and reports, almost 40,000 data points from 167 countries,
-and information covering 296 food commodities and
-commodity groups, according to its January 2026 information.
-
-Relevance to FoodLink:
-The database provides useful research and information
-about food loss and waste. It can help identify food
-commodities and understand challenges in food supply chains.
-
-Research Gap:
-The database provides research information rather
-than a complete operational system for managing
-individual food donations and distributions.
-
-### Source 5: NISR (2022)
-
-Title: Rwanda Season Agriculture Survey 2022
-
-Producer: National Institute of Statistics of Rwanda
-
-Platform: FAO Microdata Catalogue
-
-Link: https://microdata.fao.org/index.php/catalog/2501
-
-Key Findings:
-The dataset contains agricultural survey information
-covering crop production, agricultural practices and
-post-harvest losses. It includes variables measuring
-food quantities lost during packaging and processing.
-
-Relevance to FoodLink:
-This dataset provides useful agricultural information
-that can help us understand food production and losses
-in Rwanda. It may also support the development of
-realistic sample data for our database.
-
-Research Gap:
-The dataset focuses on agricultural production and
-post-harvest losses rather than individual food donations,
-recipient organizations and food distribution records.
-
-### Source 6: WRI (2024)
-
-Title: The Role of Faith-Based Organizations in
-Tackling Food Loss and Waste in Rwanda:
-A Preliminary Study
-
-Organization: World Resources Institute (WRI)
-
-Link: https://africa.wri.org/research/role-faith-based-organizations-tackling-food-loss-and-waste-rwanda-preliminary-study
-
-Key Findings:
-The research found that many faith-based organizations
-contribute to agriculture and community development,
-but few have formal food-loss and waste reduction
-programmes. Limited knowledge, skills and resources
-are important barriers.
-
-Relevance to FoodLink:
-The research supports the involvement of community
-organizations in food redistribution. FoodLink aims
-to connect food donors with organizations that can
-receive and distribute safe surplus food.
-
-Research Gap:
-The research examines the role of faith-based
-organizations in reducing food loss and waste.
-FoodLink will focus on developing a database system
-to manage donations, inventory, requests and distributions.
+**Food-safety rule:** expired or otherwise unsafe food must never be approved for allocation or distributed. The system must check expiry and safety status at the point where food is allocated, not merely when a donation is first registered.
